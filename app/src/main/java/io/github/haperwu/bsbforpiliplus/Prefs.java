@@ -304,10 +304,13 @@ public final class Prefs {
         return Math.max(0, Math.min(600, rawInt("overlay_bottom_dp", 96)));
     }
 
-    /** Which layout the strip follows while the phone is upright: "page" (detail page) or "full". */
+    /**
+     * Which layout the strip follows: "auto" (detect immersion), "page", "full", or "bottom"
+     * (always pinned to the lowest edge of the window).
+     */
     public String overlayMode() {
         String mode = rawString("overlay_mode", "auto");
-        if ("page".equals(mode) || "full".equals(mode)) {
+        if ("page".equals(mode) || "full".equals(mode) || "bottom".equals(mode)) {
             return mode;
         }
         return "auto";
@@ -339,7 +342,8 @@ public final class Prefs {
                 }
             }
         }
-        return overlayBottomDp();
+        // "bottom" means the window edge itself, so its own default offset is zero.
+        return "bottom".equals(overlayMode()) ? 0 : overlayBottomDp();
     }
 
     public int overlayOpacity() {

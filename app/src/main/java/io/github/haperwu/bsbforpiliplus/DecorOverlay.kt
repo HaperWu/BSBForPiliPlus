@@ -214,6 +214,9 @@ object DecorOverlay {
     private fun layoutKey(decor: View, prefs: Prefs = Prefs.get()): String {
         val landscape = decor.width > decor.height
         val declared = prefs.overlayMode()
+        if (declared == "bottom") {
+            return "bottom|${decor.width}x${decor.height}"
+        }
         val immersive = if (declared == "auto") {
             // The player hides the status bar when it takes over the screen, which is the only signal
             // Java gets about which of the two upright layouts is on screen right now.
@@ -252,7 +255,9 @@ object DecorOverlay {
         touchedDecor = decor
         val heightPx = dp(marker.context, prefs.overlayHeightDp())
         val manual = calibrationDp
-        val bar = if (manual == null) progressBarRect(decor) else null
+        val pinned = prefs.overlayMode() == "bottom"
+        // Pinned to the window edge: a remembered progress bar rect must not drag it back up.
+        val bar: Rect? = if (manual == null && !pinned) progressBarRect(decor) else null
         if (!reportedAlignment && bar != null) {
             reportedAlignment = true
             XLog.i("aligned to the progress bar at $bar")
@@ -262,7 +267,7 @@ object DecorOverlay {
             bar.centerY() - heightPx / 2
         } else {
             val fallbackFromBottom = dp(marker.context, manual ?: prefs.overlayBottomDp(layoutKey(decor, prefs))) +
-                navigationBarHeight(marker)
+                if (pinned) 0 else navigationBarHeight(marker)
             decor.height - fallbackFromBottom - heightPx
         }
         if (lp != null) {

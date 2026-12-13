@@ -223,10 +223,18 @@ class Settings(context: Context) {
         get() = prefs.getInt(Keys.OVERLAY_BOTTOM_DP, 96)
         set(value) = put { putInt(Keys.OVERLAY_BOTTOM_DP, value) }
 
-    /** "page" or "full": which upright layout the strip follows, landscape always means full. */
+    /** "auto" / "page" / "full" / "bottom": which layout the strip follows. */
     var overlayMode: String
-        get() = prefs.getString(Keys.OVERLAY_MODE, "page") ?: "page"
-        set(value) = put { putString(Keys.OVERLAY_MODE, if (value == "full") "full" else "page") }
+        get() = prefs.getString(Keys.OVERLAY_MODE, "auto") ?: "auto"
+        set(value) = put {
+            putString(
+                Keys.OVERLAY_MODE,
+                when (value) {
+                    "page", "full", "bottom" -> value
+                    else -> "auto"
+                },
+            )
+        }
 
     /** Per layout offsets as {@code key:dp;key:dp}. */
     var overlayProfiles: String

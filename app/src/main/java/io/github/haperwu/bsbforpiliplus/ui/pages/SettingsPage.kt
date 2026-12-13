@@ -191,17 +191,19 @@ fun SettingsPage(settings: Settings, innerPadding: PaddingValues) {
                 var overlayMode by remember { mutableStateOf(settings.overlayMode) }
                 OverlayDropdownPreference(
                     title = "位置档位",
-                    summary = "给「播放页」和「全屏」各存一套偏移；自动识别靠状态栏是否隐藏，识别不准时再强制",
-                    items = listOf("自动识别", "始终播放页", "始终全屏"),
+                    summary = "给每一档各存一套偏移；自动识别靠状态栏是否隐藏。「始终置底」把色带贴在窗口最下沿",
+                    items = listOf("自动识别", "始终播放页", "始终全屏", "始终置底"),
                     selectedIndex = when (overlayMode) {
                         "page" -> 1
                         "full" -> 2
+                        "bottom" -> 3
                         else -> 0
                     },
                     onSelectedIndexChange = { index ->
                         overlayMode = when (index) {
                             1 -> "page"
                             2 -> "full"
+                            3 -> "bottom"
                             else -> "auto"
                         }
                         settings.overlayMode = overlayMode

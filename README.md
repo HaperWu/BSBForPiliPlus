@@ -250,6 +250,8 @@ PiliPlus 的「全屏」不是新窗口，而是同一个 Activity 里换了一�
   识别不准时可以在「设置 → 进度条标记 → 位置档位」里强制成某一档。
 - **每档一套偏移**：校准模式写入的值会按 `档位|宽x高` 存进 `overlay_profiles`，
   例如 `full|1080x2376:150;page|1080x2376:220`。切到哪一档就用哪一套，互不干扰。
+- **始终置底**：把色带钉在窗口最下沿（不再减导航栏高度，也不参考任何缓存位置），
+  适合就想在底部看一条进度眼的场景；这一档也支持音量键微调，存成 `bottom|<宽>x<高>`。
 - **设置同步走 ContentProvider**：模块导出 `content://io.github.haperwu.bsbforpiliplus.config/kv`，
   宿主进程每 5 秒（以及每次挂上 DecorView 时）读一次。`XSharedPreferences` 因为 SELinux
   读不到模块私有目录，广播又只在模块 UI 活着的时候才有效，Provider 这两种问题都没有。
