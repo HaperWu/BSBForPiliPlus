@@ -5,6 +5,7 @@
 - 模块名：`BSBForPiliPlus`
 - 包名：`io.github.haperwu.bsbforpiliplus`
 - 作用域：`com.example.piliplus`（PiliPlus 的 applicationId）
+- 下载：[Releases · v2.2.0](https://github.com/HaperWu/BSBForPiliPlus/releases/latest)（`BSBForPiliPlus-2.2.0.apk`，8.8 MB）
 - 产物：`dist/BSBForPiliPlus-2.2.0.apk`（Gradle 构建；旧命令行脚本产物在 `build/BSBForPiliPlus.apk`）
 - 除了自动跳过，还能在 **进度条上把赞助/恰饭片段标成绿色**（无障碍悬浮层，见 §6.1）
 
