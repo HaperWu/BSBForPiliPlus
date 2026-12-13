@@ -22,10 +22,15 @@ android {
 
     signingConfigs {
         create("bsb") {
-            storeFile = file("../build/bsb-release.jks")
-            storePassword = "bsbforpiliplus"
-            keyAlias = "bsb"
-            keyPassword = "bsbforpiliplus"
+            // Local builds use build/bsb-release.jks; CI passes BSB_KEYSTORE (see .github/workflows/release.yml).
+            val storePath = System.getenv("BSB_KEYSTORE") ?: "../build/bsb-release.jks"
+            val store = file(storePath)
+            if (store.exists()) {
+                storeFile = store
+                storePassword = System.getenv("BSB_STORE_PASSWORD") ?: "bsbforpiliplus"
+                keyAlias = System.getenv("BSB_KEY_ALIAS") ?: "bsb"
+                keyPassword = System.getenv("BSB_KEY_PASSWORD") ?: "bsbforpiliplus"
+            }
         }
     }
 

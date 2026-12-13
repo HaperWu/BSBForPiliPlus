@@ -150,6 +150,25 @@ Xposed API 用 `compileOnly(files("libs/xposed-api-82.jar"))`（离线，不依�
 > `The 'org.jetbrains.kotlin.android' plugin is no longer required for Kotlin support since AGP 9.0.`。
 > 只需要 `org.jetbrains.kotlin.plugin.compose`。
 
+### 5.2 用 GitHub Actions 自动发版
+
+`.github/workflows/release.yml` 在**推送 `v*` tag**（或手动 `workflow_dispatch`）时自动构建并上传 APK：
+
+1. 起 `temurin 21` + `setup-android`，装 `platforms;android-37.2` 与 `build-tools;37.0.0`；
+2. 用 `gradle/actions/setup-gradle` 取 Gradle 9.9.2（仓库里没有 wrapper，避免提交二进制）；
+3. 准备签名密钥：配置了 `KEYSTORE_BASE64` secret 就用它，否则现场生成一次性密钥；
+4. `gradle :app:assembleRelease` → 传 artifact，并在 tag 上创建/更新 Release 附件。
+
+建议在仓库 Settings → Secrets 里配置（否则 CI 产物用一次性密钥签名，**装过本地版本的机器无法覆盖安装**）：
+
+| Secret | 含义 |
+| --- | --- |
+| `KEYSTORE_BASE64` | `base64 -w0 build/bsb-release.jks` 的输出 |
+| `STORE_PASSWORD` / `KEY_PASSWORD` | keystore / key 口令（默认 `bsbforpiliplus`） |
+| `KEY_ALIAS` | 别名（默认 `bsb`） |
+
+本地构建不受影响：`app/build.gradle.kts` 里签名配置读 `BSB_KEYSTORE` / `BSB_STORE_PASSWORD` / `BSB_KEY_ALIAS` / `BSB_KEY_PASSWORD` 四个环境变量，未设置时回退到 `build/bsb-release.jks`。
+
 ### 5.1 遗留：纯 Java 命令行构建
 
 1.x 时的 `tools/build-apk.sh`（aapt2 + javac + d8 + zipalign + apksigner，无需 Gradle）仍然保留，
