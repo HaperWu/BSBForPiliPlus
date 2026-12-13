@@ -44,6 +44,8 @@ object Keys {
     // Overlay progress-bar markers (drawn into the host activity's DecorView, see DecorOverlay.kt)
     const val OVERLAY_ENABLED = "overlay_enabled"
     const val OVERLAY_BOTTOM_DP = "overlay_bottom_dp"
+    const val OVERLAY_MODE = "overlay_mode"
+    const val OVERLAY_PROFILES = "overlay_profiles"
     const val OVERLAY_HEIGHT_DP = "overlay_height_dp"
     const val OVERLAY_OPACITY = "overlay_opacity"
     const val OVERLAY_PLAYHEAD = "overlay_playhead"
@@ -220,6 +222,26 @@ class Settings(context: Context) {
     var overlayBottomDp: Int
         get() = prefs.getInt(Keys.OVERLAY_BOTTOM_DP, 96)
         set(value) = put { putInt(Keys.OVERLAY_BOTTOM_DP, value) }
+
+    /** "page" or "full": which upright layout the strip follows, landscape always means full. */
+    var overlayMode: String
+        get() = prefs.getString(Keys.OVERLAY_MODE, "page") ?: "page"
+        set(value) = put { putString(Keys.OVERLAY_MODE, if (value == "full") "full" else "page") }
+
+    /** Per layout offsets as {@code key:dp;key:dp}. */
+    var overlayProfiles: String
+        get() = prefs.getString(Keys.OVERLAY_PROFILES, "") ?: ""
+        set(value) = put { putString(Keys.OVERLAY_PROFILES, value) }
+
+    /** Merges one calibrated offset into {@link #overlayProfiles}. */
+    fun mergeProfile(layoutKey: String, dp: Int): String {
+        val entries = overlayProfiles.split(';')
+            .filter { it.isNotBlank() }
+            .filterNot { it.substringBefore(':') == layoutKey }
+            .toMutableList()
+        entries.add("$layoutKey:$dp")
+        return entries.joinToString(";")
+    }
 
     var overlayHeightDp: Int
         get() = prefs.getInt(Keys.OVERLAY_HEIGHT_DP, 4)
@@ -449,6 +471,8 @@ class Settings(context: Context) {
         line(Keys.OVERLAY_ENABLED, overlayEnabled)
         line(Keys.OVERLAY_HEIGHT_DP, overlayHeightDp)
         line(Keys.OVERLAY_BOTTOM_DP, overlayBottomDp)
+        line(Keys.OVERLAY_MODE, overlayMode)
+        line(Keys.OVERLAY_PROFILES, overlayProfiles)
         line(Keys.OVERLAY_OPACITY, overlayOpacity)
         line(Keys.OVERLAY_PLAYHEAD, overlayPlayhead)
         line(Keys.OVERLAY_CALIBRATING, overlayCalibrating)
@@ -503,7 +527,10 @@ class Settings(context: Context) {
         const val ACTION_SETTINGS_NATIVE = "io.github.haperwu.bsbforpiliplus.SETTINGS_NATIVE"
         const val ACTION_SKIP_TO = "io.github.haperwu.bsbforpiliplus.SKIP_TO"
         const val ACTION_SKIP_TO_NATIVE = "io.github.haperwu.bsbforpiliplus.SKIP_TO_NATIVE"
-        const val ACTION_CALIBRATE = "io.github.haperwu.bsbforpiliplus.CALIBRATE"
+        /** Sent by the hooked process after it boots: the module answers with a full SETTINGS push. */
+    const val ACTION_SETTINGS_REQUEST = "io.github.haperwu.bsbforpiliplus.SETTINGS_REQUEST"
+
+    const val ACTION_CALIBRATE = "io.github.haperwu.bsbforpiliplus.CALIBRATE"
         const val ACTION_SKIP_NOW_NATIVE = "io.github.haperwu.bsbforpiliplus.SKIP_NOW_NATIVE"
 
         @Volatile

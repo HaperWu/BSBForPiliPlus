@@ -51,6 +51,11 @@ object DecorOverlay {
     private var lastDiag = 0L
     private var semanticsForced = false
     private var calibrationDp: Int? = null
+
+    /** Which container the current calibration belongs to, see {@link #layoutKey}. */
+    private var lastLayoutKey: String? = null
+    private var lastDecor: ViewGroup? = null
+    private var touchedDecor: ViewGroup? = null
     private var lastNudge = 0L
     private var calibrationIdleReported = false
     private var forceAttempts = 0
@@ -70,6 +75,8 @@ object DecorOverlay {
     /** Adds the strip to [activity]'s decor view (idempotent per decor view). */
     @JvmStatic
     fun attach(activity: Activity) {
+        SkipEngine.APP_CONTEXT = activity.applicationContext
+        Prefs.get().reload()
         val decor = decorOf(activity) ?: return
         if (decor.findViewWithTag<View>(TAG) == null) {
             val marker = MarkerView(activity)
@@ -106,7 +113,8 @@ object DecorOverlay {
         if (!prefs.overlayCalibrating()) {
             return false
         }
-        val base = calibrationDp ?: prefs.overlayBottomDp()
+        val key = touchedDecor?.let { layoutKey(it, prefs) } ?: lastLayoutKey
+        val base = calibrationDp ?: prefs.overlayBottomDp(key)
         val value = (base + deltaDp).coerceIn(0, 600)
         calibrationDp = value
         lastNudge = android.os.SystemClock.elapsedRealtime()
@@ -118,9 +126,12 @@ object DecorOverlay {
             val intent = android.content.Intent(Prefs.MODULE_PKG + ".CALIBRATE")
                 .setPackage(Prefs.MODULE_PKG)
                 .putExtra("dp", value)
+            if (key != null) {
+                intent.putExtra("layout", key)
+            }
             context.sendBroadcast(intent)
         }
-        XLog.i("calibration: offset $value dp")
+        XLog.i("calibration: offset $value dp on " + (key ?: "unknown layout"))
         return true
     }
 
@@ -196,7 +207,49 @@ object DecorOverlay {
     }
 
     /** Sits the strip on the real progress bar when we can find it, else on the configured offset. */
+    /**
+     * Layout identity used to keep one calibrated offset per container: the upright player uses the
+     * user chosen mode (detail page vs. immersive), landscape always means the immersive one.
+     */
+    private fun layoutKey(decor: View, prefs: Prefs = Prefs.get()): String {
+        val landscape = decor.width > decor.height
+        val declared = prefs.overlayMode()
+        val immersive = if (declared == "auto") {
+            // The player hides the status bar when it takes over the screen, which is the only signal
+            // Java gets about which of the two upright layouts is on screen right now.
+            landscape || !statusBarVisible(decor)
+        } else {
+            landscape || declared == "full"
+        }
+        return (if (immersive) "full" else "page") + "|${decor.width}x${decor.height}"
+    }
+
+    private fun statusBarVisible(view: View): Boolean {
+        if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.R) {
+            return true
+        }
+        return runCatching {
+            val insets = view.rootWindowInsets ?: return@runCatching true
+            insets.isVisible(android.view.WindowInsets.Type.statusBars())
+        }.getOrDefault(true)
+    }
+
+    /** Drops the live calibration when the container changes, so each layout keeps its own value. */
+    private fun syncLayout(decor: ViewGroup, prefs: Prefs) {
+        val key = layoutKey(decor, prefs)
+        if (key == lastLayoutKey && lastDecor === decor) {
+            return
+        }
+        val calibrated = calibrationDp
+        calibrationDp = null
+        lastLayoutKey = key
+        lastDecor = decor
+        XLog.i("layout is now " + key + (if (calibrated != null) " (calibrated offset $calibrated dp)" else ""))
+    }
+
     private fun place(decor: ViewGroup, marker: MarkerView, prefs: Prefs) {
+        syncLayout(decor, prefs)
+        touchedDecor = decor
         val heightPx = dp(marker.context, prefs.overlayHeightDp())
         val manual = calibrationDp
         val bar = if (manual == null) progressBarRect(decor) else null
@@ -208,7 +261,7 @@ object DecorOverlay {
         val topPx = if (bar != null && bar.height() > 0) {
             bar.centerY() - heightPx / 2
         } else {
-            val fallbackFromBottom = dp(marker.context, manual ?: prefs.overlayBottomDp()) +
+            val fallbackFromBottom = dp(marker.context, manual ?: prefs.overlayBottomDp(layoutKey(decor, prefs))) +
                 navigationBarHeight(marker)
             decor.height - fallbackFromBottom - heightPx
         }

@@ -169,8 +169,25 @@ public final class SkipEngine {
             }
             manualReceiverRegistered = true;
             XLog.i("manual skip receiver registered");
+            requestSettings(context);
         } catch (Throwable t) {
             XLog.e("manual skip receiver failed", t);
+        }
+    }
+
+    /**
+     * Asks the module UI for a fresh config: XSharedPreferences cannot cross the SELinux boundary, so
+     * a restarted host would otherwise run on defaults until the user opens the module app.
+     */
+    private void requestSettings(Context context) {
+        try {
+            Intent intent = new Intent(Prefs.MODULE_PKG + ".SETTINGS_REQUEST");
+            intent.setPackage(Prefs.MODULE_PKG);
+            intent.addFlags(Intent.FLAG_INCLUDE_STOPPED_PACKAGES);
+            context.sendBroadcast(intent);
+            XLog.i("asked the module for its settings");
+        } catch (Throwable t) {
+            XLog.e("settings request failed", t);
         }
     }
 
@@ -668,7 +685,26 @@ public final class SkipEngine {
 
     // ---------------------------------------------------------------- utils
 
+    /** Filled from the first Activity we attach to: AndroidAppHelper is null on Android 16. */
+    public static volatile Context APP_CONTEXT;
+
     public static Context currentContext() {
+        Context cached = APP_CONTEXT;
+        if (cached != null) {
+            return cached;
+        }
+        try {
+            Context app = AndroidAppHelper.currentApplication();
+            if (app != null) {
+                APP_CONTEXT = app;
+            }
+            return app;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    private static Context unusedCurrentContext() {
         try {
             return AndroidAppHelper.currentApplication();
         } catch (Throwable t) {

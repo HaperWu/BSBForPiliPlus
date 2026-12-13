@@ -238,6 +238,22 @@ PiliPlus 的播放器是 Flutter 渲染的，外部没法往它的进度条里�
 
 「跳过」页的当前播放卡片里，片段是可点的：点一下跳到该片段起点（用于核对片段是否准确）。
 
+
+### 6.1.2 位置档位：播放页 / 全屏各存一套偏移
+
+PiliPlus 的「全屏」不是新窗口，而是同一个 Activity 里换了一套布局：竖屏下 `decor` 尺寸
+不变，只有视频区和进度条的位置换了。Java 层看不到 Flutter 内部控件（`uiautomator dump`
+能看到 `android.widget.SeekBar`，但进程内读不到 Flutter 的语义树，见 §9），所以：
+
+- **自动识别**（默认）：全屏时 PiliPlus 会隐藏状态栏，模块用
+  `WindowInsets.isVisible(statusBars)` 判断当前是不是沉浸布局；横屏一律按全屏处理。
+  识别不准时可以在「设置 → 进度条标记 → 位置档位」里强制成某一档。
+- **每档一套偏移**：校准模式写入的值会按 `档位|宽x高` 存进 `overlay_profiles`，
+  例如 `full|1080x2376:150;page|1080x2376:220`。切到哪一档就用哪一套，互不干扰。
+- **设置同步走 ContentProvider**：模块导出 `content://io.github.haperwu.bsbforpiliplus.config/kv`，
+  宿主进程每 5 秒（以及每次挂上 DecorView 时）读一次。`XSharedPreferences` 因为 SELinux
+  读不到模块私有目录，广播又只在模块 UI 活着的时候才有效，Provider 这两种问题都没有。
+
 ### 6.2 设置是怎么传给 hook 的
 
 `XSharedPreferences` 只在目标进程能读到模块的 `shared_prefs/config.xml` 时才有效，而现代 Android 的

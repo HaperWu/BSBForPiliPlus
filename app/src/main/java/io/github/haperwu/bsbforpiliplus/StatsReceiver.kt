@@ -28,6 +28,8 @@ class StatsReceiver : BroadcastReceiver() {
             Settings.ACTION_SKIP_NOW -> forwardSkip(context)
             Settings.ACTION_SETTINGS -> forwardSettings(context, intent)
 
+            Settings.ACTION_SETTINGS_REQUEST -> settings.push()
+
             Settings.ACTION_FOREGROUND -> settings.prefs.edit()
                 .putBoolean(Keys.CUR_FG, intent.getBooleanExtra("foreground", false))
                 .apply()
@@ -38,6 +40,10 @@ class StatsReceiver : BroadcastReceiver() {
                 val dp = intent.getIntExtra("dp", -1)
                 if (dp >= 0) {
                     settings.putInt(Keys.OVERLAY_BOTTOM_DP, dp)
+                    val layout = intent.getStringExtra("layout")
+                    if (!layout.isNullOrEmpty()) {
+                        settings.overlayProfiles = settings.mergeProfile(layout, dp)
+                    }
                 } else {
                     // negative value = the host gave up waiting for input
                     settings.overlayCalibrating = false

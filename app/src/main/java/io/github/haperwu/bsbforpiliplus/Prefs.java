@@ -119,6 +119,58 @@ public final class Prefs {
             prefs.reload();
         } catch (Throwable ignored) {
         }
+        loadFromProvider();
+    }
+
+    private long nextProviderRead;
+    private boolean providerLogged;
+
+    /**
+     * Pulls the module settings through its ContentProvider. XSharedPreferences cannot cross the
+     * SELinux boundary and broadcasts only work while the module UI is alive, so this is the path
+     * that makes a restarted host use the user's real configuration.
+     */
+    private void loadFromProvider() {
+        long now = android.os.SystemClock.elapsedRealtime();
+        if (now < nextProviderRead) {
+            return;
+        }
+        nextProviderRead = now + 5000L;
+        android.content.Context context = SkipEngine.currentContext();
+        if (context == null) {
+            return;
+        }
+        android.database.Cursor cursor = null;
+        try {
+            android.net.Uri uri = android.net.Uri.parse(
+                    "content://io.github.haperwu.bsbforpiliplus.config/kv");
+            cursor = context.getContentResolver().query(uri, null, null, null, null);
+            if (cursor == null || !cursor.moveToFirst()) {
+                return;
+            }
+            int count = 0;
+            do {
+                String key = cursor.getString(0);
+                String value = cursor.getString(1);
+                if (key != null && value != null) {
+                    OVERRIDE.put(key, value);
+                    count++;
+                }
+            } while (cursor.moveToNext());
+            if (!providerLogged && count > 0) {
+                providerLogged = true;
+                XLog.i("settings loaded from the module provider (" + count + " keys)");
+            }
+        } catch (Throwable t) {
+            XLog.w("module provider unavailable: " + t);
+        } finally {
+            if (cursor != null) {
+                try {
+                    cursor.close();
+                } catch (Throwable ignored) {
+                }
+            }
+        }
     }
 
     /** Applies a {@code key=value} line list pushed by the module UI. */
@@ -249,7 +301,45 @@ public final class Prefs {
     }
 
     public int overlayBottomDp() {
-        return Math.max(0, Math.min(400, rawInt("overlay_bottom_dp", 96)));
+        return Math.max(0, Math.min(600, rawInt("overlay_bottom_dp", 96)));
+    }
+
+    /** Which layout the strip follows while the phone is upright: "page" (detail page) or "full". */
+    public String overlayMode() {
+        String mode = rawString("overlay_mode", "auto");
+        if ("page".equals(mode) || "full".equals(mode)) {
+            return mode;
+        }
+        return "auto";
+    }
+
+    /** Per-layout offsets as {@code key:dp;key:dp}, keyed by the container size, see DecorOverlay. */
+    public String overlayProfiles() {
+        return rawString("overlay_profiles", "");
+    }
+
+    /** Offset for one layout, falling back to the single global value. */
+    public int overlayBottomDp(String layoutKey) {
+        if (layoutKey != null && !layoutKey.isEmpty()) {
+            String profiles = overlayProfiles();
+            if (!profiles.isEmpty()) {
+                for (String entry : profiles.split(";")) {
+                    int colon = entry.indexOf(':');
+                    if (colon <= 0 || colon == entry.length() - 1) {
+                        continue;
+                    }
+                    if (layoutKey.equals(entry.substring(0, colon))) {
+                        try {
+                            return Math.max(0, Math.min(600,
+                                    Integer.parseInt(entry.substring(colon + 1).trim())));
+                        } catch (NumberFormatException ignored) {
+                            return overlayBottomDp();
+                        }
+                    }
+                }
+            }
+        }
+        return overlayBottomDp();
     }
 
     public int overlayOpacity() {

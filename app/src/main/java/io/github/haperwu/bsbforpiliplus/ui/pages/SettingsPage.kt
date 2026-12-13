@@ -188,6 +188,25 @@ fun SettingsPage(settings: Settings, innerPadding: PaddingValues) {
                 val bottomOptions = remember(overlayBottom) {
                     (listOf(60, 80, 96, 120, 160, 200, 240, 280) + overlayBottom).distinct().sorted()
                 }
+                var overlayMode by remember { mutableStateOf(settings.overlayMode) }
+                OverlayDropdownPreference(
+                    title = "位置档位",
+                    summary = "给「播放页」和「全屏」各存一套偏移；自动识别靠状态栏是否隐藏，识别不准时再强制",
+                    items = listOf("自动识别", "始终播放页", "始终全屏"),
+                    selectedIndex = when (overlayMode) {
+                        "page" -> 1
+                        "full" -> 2
+                        else -> 0
+                    },
+                    onSelectedIndexChange = { index ->
+                        overlayMode = when (index) {
+                            1 -> "page"
+                            2 -> "full"
+                            else -> "auto"
+                        }
+                        settings.overlayMode = overlayMode
+                    },
+                )
                 OverlayDropdownPreference(
                     title = "距底部距离",
                     summary = "当前 $overlayBottom dp；用下面的校准模式可以 2 dp 一步微调",

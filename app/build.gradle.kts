@@ -15,8 +15,8 @@ android {
         applicationId = "io.github.haperwu.bsbforpiliplus"
         minSdk = 24
         targetSdk = 37
-        versionCode = 7
-        versionName = "2.4.0"
+        versionCode = 8
+        versionName = "2.5.0"
         vectorDrawables.useSupportLibrary = true
     }
 
