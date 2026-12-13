@@ -2,6 +2,4 @@
 <resources>
     <string name="app_name">BSBForPiliPlus</string>
     <string name="xposed_description">为 PiliPlus 提供 BilibiliSponsorBlock 片段自动跳过（hook 平台 MediaSession，解析 cid 后 seekTo 跳过）。</string>
-    <string name="accessibility_description">在 PiliPlus 播放页的进度条上画出 SponsorBlock 片段（赞助/恰饭标绿）。只需要绘制悬浮层，不读取任何界面内容。</string>
-    <string name="accessibility_summary">进度条片段标记</string>
 </resources>

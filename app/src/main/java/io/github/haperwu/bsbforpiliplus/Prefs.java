@@ -240,6 +240,26 @@ public final class Prefs {
         return rawBool(KEY_TRACK_VIEW, true);
     }
 
+    public boolean overlayEnabled() {
+        return rawBool("overlay_enabled", true);
+    }
+
+    public int overlayHeightDp() {
+        return Math.max(1, Math.min(24, rawInt("overlay_height_dp", 4)));
+    }
+
+    public int overlayBottomDp() {
+        return Math.max(0, Math.min(400, rawInt("overlay_bottom_dp", 96)));
+    }
+
+    public int overlayOpacity() {
+        return Math.max(10, Math.min(100, rawInt("overlay_opacity", 85)));
+    }
+
+    public boolean overlayPlayhead() {
+        return rawBool("overlay_playhead", true);
+    }
+
     public boolean verboseLog() {
         return rawBool(KEY_VERBOSE, false);
     }

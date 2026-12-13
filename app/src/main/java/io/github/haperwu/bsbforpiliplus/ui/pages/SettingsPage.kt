@@ -27,7 +27,6 @@ import io.github.haperwu.bsbforpiliplus.ui.InfoLine
 import io.github.haperwu.bsbforpiliplus.ui.MiuixPage
 import io.github.haperwu.bsbforpiliplus.ui.Section
 import io.github.haperwu.bsbforpiliplus.ui.SpacerLine
-import io.github.haperwu.bsbforpiliplus.OverlayService
 import io.github.haperwu.bsbforpiliplus.ui.data.Settings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -207,24 +206,9 @@ fun SettingsPage(settings: Settings, innerPadding: PaddingValues) {
                         settings.overlayOpacity = value
                     },
                 )
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    Button(
-                        onClick = {
-                            runCatching {
-                                context.startActivity(
-                                    Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS)
-                                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-                                )
-                            }
-                        },
-                        colors = ButtonDefaults.buttonColorsPrimary(),
-                    ) { Text("打开无障碍设置") }
-                }
                 Text(
-                    text = accessibilityStatus(context),
+                    text = "不需要无障碍服务，也不需要悬浮窗权限：色带是直接加在 PiliPlus 播放页 " +
+                        "DecorView 里的一个子 View，跟着页面一起显示/销毁。",
                     style = MiuixTheme.textStyles.footnote2,
                     modifier = Modifier.padding(horizontal = 16.dp).padding(bottom = 12.dp),
                 )
@@ -363,20 +347,6 @@ private fun statsSnapshot(settings: Settings): Triple<Int, String, Int> {
     val seconds = (savedMs % 60000) / 1000
     val human = if (minutes > 0) "${minutes} 分 ${seconds} 秒" else "${seconds} 秒"
     return Triple(settings.skipCount, human, settings.muteCount)
-}
-
-/** Whether this app's accessibility service is enabled in system settings. */
-private fun accessibilityStatus(context: Context): String {
-    val enabled = android.provider.Settings.Secure.getString(
-        context.contentResolver,
-        android.provider.Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES,
-    ).orEmpty()
-    val component = "${context.packageName}/${OverlayService::class.java.name}"
-    return if (enabled.contains(component) || enabled.contains("${context.packageName}/.OverlayService")) {
-        "状态：已开启"
-    } else {
-        "状态：未开启 —— 点上面的按钮，在「已下载的服务」里启用「BSBForPiliPlus」"
-    }
 }
 
 private fun clipboard(context: Context): ClipboardManager? =

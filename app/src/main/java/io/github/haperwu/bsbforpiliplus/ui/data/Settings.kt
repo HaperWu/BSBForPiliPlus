@@ -41,7 +41,7 @@ object Keys {
     const val BINDINGS = "bindings"                   // cid=bvid per line
     const val VERBOSE = "verbose"
 
-    // Overlay progress-bar markers (drawn by the accessibility service, see OverlayService.kt)
+    // Overlay progress-bar markers (drawn into the host activity's DecorView, see DecorOverlay.kt)
     const val OVERLAY_ENABLED = "overlay_enabled"
     const val OVERLAY_BOTTOM_DP = "overlay_bottom_dp"
     const val OVERLAY_HEIGHT_DP = "overlay_height_dp"

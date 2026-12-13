@@ -179,6 +179,23 @@ public final class SkipEngine {
     private long lastForegroundBroadcast;
 
     /** Called from the activity lifecycle hooks so the overlay knows whether PiliPlus is visible. */
+    /** Segments of the video currently loaded, for the progress-bar overlay. */
+    public java.util.List<Segment> overlaySegments() {
+        return segments;
+    }
+
+    public long overlayDurationMs() {
+        return durationMs;
+    }
+
+    public long overlayPositionMs() {
+        return currentPosition(android.os.SystemClock.elapsedRealtime());
+    }
+
+    public boolean overlayPlaying() {
+        return playing;
+    }
+
     public void setForeground(boolean value) {
         if (foreground == value) {
             return;

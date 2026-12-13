@@ -7,7 +7,7 @@
 - 作用域：`com.example.piliplus`（PiliPlus 的 applicationId）
 - 下载：[Releases · 最新版](https://github.com/HaperWu/BSBForPiliPlus/releases/latest)（`BSBForPiliPlus-<版本>.apk`，8.8 MB）
 - 产物：`dist/BSBForPiliPlus-2.2.1.apk`（Gradle 构建；旧命令行脚本产物在 `build/BSBForPiliPlus.apk`）
-- 除了自动跳过，还能在 **进度条上把赞助/恰饭片段标成绿色**（无障碍悬浮层，见 §6.1）
+- 除了自动跳过，还能在 **进度条上把赞助/恰饭片段标成绿色**（直接画进 PiliPlus 的 DecorView，不需要无障碍，见 §6.1）
 
 ---
 
@@ -114,7 +114,7 @@ app/src/main/java/io/github/haperwu/bsbforpiliplus/
 ├── Http.java / XLog.java    HttpURLConnection 客户端 / logcat+Xposed 日志
 ├── Segment.java             片段模型：skip|mute|full|poi + 分类中文名
 ├── StatsReceiver.kt         统计 / 当前视频 / 前台状态 / 跳转 / 设置的接收与转发
-├── OverlayService.kt        无障碍服务：在进度条上画片段色带（TYPE_ACCESSIBILITY_OVERLAY）
+├── DecorOverlay.kt          往宿主 Activity 的 DecorView 里加一条色带（进度条标记）
 └── ui/                      Compose + Miuix 前端
     ├── MainActivity.kt      Scaffold + 底部 4 个 Tab
     ├── Components.kt        MiuixPage / Section / InfoCard / InfoLine
@@ -203,16 +203,22 @@ java -cp /tmp/mid MediaIdsTest
 
 ### 6.1 进度条标绿（片段可视化）
 
-PiliPlus 的播放器是 Flutter 渲染的，外部没法往它的进度条里塞东西，所以这里用**无障碍悬浮层**
-（`TYPE_ACCESSIBILITY_OVERLAY`）在进度条位置画一条色带：
+PiliPlus 的播放器是 Flutter 渲染的，外部没法往它的进度条里塞东西。但模块**本来就运行在 PiliPlus 进程里**，
+所以可以直接改它的视图树：在 `Activity#onResume` 拿到 `getWindow().getDecorView()`（一个 `FrameLayout`），
+往里 `addView` 一条高 4dp 的自绘 View，`onPause` 时再移除。
 
-1. 「设置 → 进度条标记 → 打开无障碍设置」，在「已下载的服务」里启用 **BSBForPiliPlus 进度条标记**；
-2. 回到模块，确认「启用进度条标记」开着（默认开），按需调 `标记高度` / `距底部距离` / `不透明度`；
-3. 播放视频：赞助推广=绿色、自我推广=琥珀、付费内容=紫色、片头片尾=蓝灰、`full` 整片标记=描边、
-   白色细条是播放头；只在 PiliPlus 处于前台且 20 秒内收到过播放状态时才显示，退出播放页会自动消失。
+这条色带不需要无障碍服务、也不需要 `SYSTEM_ALERT_WINDOW`：
 
-该服务 **不读取任何窗口内容**（`canRetrieveWindowContent=false`），只负责画一条 4dp 的带子；
-「服务是否已启用」可以在设置页的文案里直接看到。
+1. 「设置 → 进度条标记」里确认「启用进度条标记」开着（默认开），按需调 `标记高度` / `距底部距离` / `不透明度`；
+2. 播放视频：赞助推广=绿色、自我推广=琥珀、付费内容=紫色、片头片尾=蓝灰、`full` 整片标记=描边、
+   白色细条是播放头；
+3. 色带是 PiliPlus 窗口的子 View，所以切到别的 App 天然不会跟着显示，退出播放页跟着 Activity 一起销毁。
+
+数据不落盘也不走广播：`DecorOverlay` 与 `SkipEngine` 同进程，每 300ms 直接读引擎内存里的片段列表和当前
+位置，所以色带是实时的。距底部距离会自动加上导航栏 inset，手势导航机型也不会被压住。
+
+> 2.2 及更早的版本用的是 `TYPE_ACCESSIBILITY_OVERLAY`（需要用户去系统设置里启用一个无障碍服务）。
+> 2.3 起换成了 DecorView 方案，无障碍服务已经整个删掉，之前启用过的可以在系统设置里关掉。
 
 「跳过」页的当前播放卡片里，片段是可点的：点一下跳到该片段起点（用于核对片段是否准确）。
 
@@ -289,9 +295,8 @@ I BSBForPiliPlus: state=6 pos=8199 speed=1.0 playing=false cid=44359355767 segme
 ### 7.2 2.1.0（进度条标记 + 片段跳转）复测
 
 ```
-D WindowManager: Add to mViews: io.github.haperwu.bsbforpiliplus.OverlayService$MarkerView …
-shared_prefs/config.xml: <boolean name="cur_fg" value="true" />    # 播放页在前台
-shared_prefs/config.xml: <boolean name="cur_fg" value="false" />   # 切到模块后标记自动消失
+D WindowManager: Add to mViews: io.github.haperwu.bsbforpiliplus.OverlayService$MarkerView …   # 2.2 及更早
+I BSBForPiliPlus: overlay strip added to MainActivity decorView                            # 2.3+
 ```
 
 - 真机截图确认：`BV1AECxzTEbv`（111s）的两段 sponsor 在色带上分别落在 ~4–7% 与 ~89–99% 区间，
@@ -353,8 +358,9 @@ PiliPlus 本身就内置了一份 Dart 实现的 SponsorBlock（`lib/http/sponso
    因此暂停/缓冲瞬间的判定可能有 300ms 级误差（远小于片段长度，不影响可用性）。
 2.0 的「静音片段」按「跳过」执行，因为 Java 层拿不到 media_kit 的音量。
 2.0 的 UP 主规则/白名单按**名字包含**匹配，不是 uid；重名 UP 主会一起命中。
-2.1 的进度条标记是**叠在屏幕上的独立色带**，不是 PiliPlus 自己进度条的一部分：位置需要按设备调
-（默认距底部 96dp），全屏/半屏布局不同，调一次即可；它依赖无障碍服务，且只在 PiliPlus 前台时显示。
+2.1+ 的进度条标记是**叠在 PiliPlus 窗口上的一条色带**，不是它自己进度条的一部分：位置需要按设备调
+（默认距底部 96dp，另加导航栏 inset），全屏/半屏布局不同，调一次即可；它是 DecorView 的子 View，
+所以不会出现在别的 App 上，也不需要任何额外权限。
 
 ## 10. 参考
 

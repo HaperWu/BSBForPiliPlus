@@ -139,12 +139,18 @@ public class MainHook implements IXposedHookLoadPackage {
                 @Override
                 protected void afterHookedMethod(MethodHookParam param) {
                     SkipEngine.get().setForeground(true);
+                    if (param.thisObject instanceof android.app.Activity) {
+                        DecorOverlay.attach((android.app.Activity) param.thisObject);
+                    }
                 }
             });
             XposedHelpers.findAndHookMethod(activity, "onPause", new XC_MethodHook() {
                 @Override
                 protected void afterHookedMethod(MethodHookParam param) {
                     SkipEngine.get().setForeground(false);
+                    if (param.thisObject instanceof android.app.Activity) {
+                        DecorOverlay.detach((android.app.Activity) param.thisObject);
+                    }
                 }
             });
         } catch (Throwable t) {
