@@ -79,3 +79,42 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: out/*.apk
+
+      - name: Mirror the APK into the Xposed module repository
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          TOKEN: ${{ secrets.XPOSED_REPO_TOKEN }}
+        run: |
+          set -e
+          if [ -z "$TOKEN" ]; then
+            echo "XPOSED_REPO_TOKEN is not set, skipping the Xposed repository mirror"
+            exit 0
+          fi
+          TARGET="Xposed-Modules-Repo/io.github.haperwu.bsbforpiliplus"
+          BADGING=$(ls "$ANDROID_SDK_ROOT"/build-tools/*/aapt2 | sort -V | tail -1)
+          VERSION_NAME=$("$BADGING" dump badging out/*.apk | grep -oP "versionName='\K[^']+")
+          VERSION_CODE=$("$BADGING" dump badging out/*.apk | grep -oP "versionCode='\K[^']+")
+          TAG="$VERSION_CODE-$VERSION_NAME"
+          API=https://api.github.com
+          AUTH="Authorization: token $TOKEN"
+          RELEASE_ID=$(curl -s -H "$AUTH" "$API/repos/$TARGET/releases/tags/$TAG" \
+            | python3 -c "import json,sys;print(json.load(sys.stdin).get('id',''))")
+          if [ -z "$RELEASE_ID" ]; then
+            BODY=$(python3 - "$TAG" <<'PY'
+import json, sys
+print(json.dumps({"tag_name": sys.argv[1], "name": sys.argv[1].split('-', 1)[1],
+                  "body": "Automated mirror of the GitHub release.", "draft": False, "prerelease": False}))
+PY
+)
+            RELEASE_ID=$(curl -s -X POST -H "$AUTH" -H "Accept: application/vnd.github+json" \
+              "$API/repos/$TARGET/releases" -d "$BODY" \
+              | python3 -c "import json,sys;print(json.load(sys.stdin).get('id',''))")
+          fi
+          if [ -z "$RELEASE_ID" ]; then
+            echo "could not create or find the release $TAG"; exit 1
+          fi
+          APK=$(ls out/*.apk | head -1)
+          curl -s -X POST -H "$AUTH" -H "Content-Type: application/vnd.android.package-archive" \
+            --data-binary "@$APK" \
+            "https://uploads.github.com/repos/$TARGET/releases/$RELEASE_ID/assets?name=$(basename "$APK")" \
+            | python3 -c "import json,sys;d=json.load(sys.stdin);print('mirrored', d.get('name'), d.get('state'), d.get('message',''))"
