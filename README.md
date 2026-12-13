@@ -5,8 +5,8 @@
 - 模块名：`BSBForPiliPlus`
 - 包名：`io.github.haperwu.bsbforpiliplus`
 - 作用域：`com.example.piliplus`（PiliPlus 的 applicationId）
-- 下载：[Releases · v2.2.0](https://github.com/HaperWu/BSBForPiliPlus/releases/latest)（`BSBForPiliPlus-2.2.0.apk`，8.8 MB）
-- 产物：`dist/BSBForPiliPlus-2.2.0.apk`（Gradle 构建；旧命令行脚本产物在 `build/BSBForPiliPlus.apk`）
+- 下载：[Releases · 最新版](https://github.com/HaperWu/BSBForPiliPlus/releases/latest)（`BSBForPiliPlus-<版本>.apk`，8.8 MB）
+- 产物：`dist/BSBForPiliPlus-2.2.1.apk`（Gradle 构建；旧命令行脚本产物在 `build/BSBForPiliPlus.apk`）
 - 除了自动跳过，还能在 **进度条上把赞助/恰饭片段标成绿色**（无障碍悬浮层，见 §6.1）
 
 ---
@@ -168,6 +168,9 @@ Xposed API 用 `compileOnly(files("libs/xposed-api-82.jar"))`（离线，不依�
 | `KEY_ALIAS` | 别名（默认 `bsb`） |
 
 本地构建不受影响：`app/build.gradle.kts` 里签名配置读 `BSB_KEYSTORE` / `BSB_STORE_PASSWORD` / `BSB_KEY_ALIAS` / `BSB_KEY_PASSWORD` 四个环境变量，未设置时回退到 `build/bsb-release.jks`。
+
+本仓库已配好上述 secrets，`v2.2.1` 就是 CI 构建并发版的，证书 SHA-256 与本地一致
+（`67715950f0626143e0cedf9033583226abac28c2d5d77d3fefaeb337028f1f20`），所以 CI 产物可以直接覆盖安装。
 
 ### 5.1 遗留：纯 Java 命令行构建
 
