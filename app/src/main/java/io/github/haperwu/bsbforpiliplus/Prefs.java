@@ -256,6 +256,10 @@ public final class Prefs {
         return Math.max(10, Math.min(100, rawInt("overlay_opacity", 85)));
     }
 
+    public boolean overlayCalibrating() {
+        return rawBool("overlay_calibrating", false);
+    }
+
     public boolean overlayPlayhead() {
         return rawBool("overlay_playhead", true);
     }

@@ -47,6 +47,7 @@ object Keys {
     const val OVERLAY_HEIGHT_DP = "overlay_height_dp"
     const val OVERLAY_OPACITY = "overlay_opacity"
     const val OVERLAY_PLAYHEAD = "overlay_playhead"
+    const val OVERLAY_CALIBRATING = "overlay_calibrating"
 
     const val STAT_SKIP = "stat_skip"
     const val STAT_SAVED_MS = "stat_saved_ms"
@@ -233,6 +234,11 @@ class Settings(context: Context) {
         get() = prefs.getBoolean(Keys.OVERLAY_PLAYHEAD, true)
         set(value) = put { putBoolean(Keys.OVERLAY_PLAYHEAD, value) }
 
+    /** While true the volume keys move the strip inside PiliPlus (see DecorOverlay.nudge). */
+    var overlayCalibrating: Boolean
+        get() = prefs.getBoolean(Keys.OVERLAY_CALIBRATING, false)
+        set(value) = put { putBoolean(Keys.OVERLAY_CALIBRATING, value) }
+
     var userId: String
         get() = prefs.getString(Keys.USER_ID, "").orEmpty()
         set(value) = put { putString(Keys.USER_ID, value.trim()) }
@@ -411,6 +417,10 @@ class Settings(context: Context) {
         Unit
     }
 
+    fun putInt(key: String, value: Int) {
+        put { putInt(key, value) }
+    }
+
     private inline fun put(block: SharedPreferences.Editor.() -> Unit) {
         prefs.edit().apply(block).apply()
         makeReadable()
@@ -436,6 +446,12 @@ class Settings(context: Context) {
         line(Keys.FULL_VIDEO, fullVideo)
         line(Keys.MANUAL_SKIP_ON_FULL, manualSkipOnFull)
         line(Keys.TRACK_VIEW, trackView)
+        line(Keys.OVERLAY_ENABLED, overlayEnabled)
+        line(Keys.OVERLAY_HEIGHT_DP, overlayHeightDp)
+        line(Keys.OVERLAY_BOTTOM_DP, overlayBottomDp)
+        line(Keys.OVERLAY_OPACITY, overlayOpacity)
+        line(Keys.OVERLAY_PLAYHEAD, overlayPlayhead)
+        line(Keys.OVERLAY_CALIBRATING, overlayCalibrating)
         line(Keys.SERVERS, servers().joinToString(","))
         line(Keys.USER_ID, userId)
         line(Keys.WHITELIST, whitelist().joinToString("\n"))
@@ -487,6 +503,7 @@ class Settings(context: Context) {
         const val ACTION_SETTINGS_NATIVE = "io.github.haperwu.bsbforpiliplus.SETTINGS_NATIVE"
         const val ACTION_SKIP_TO = "io.github.haperwu.bsbforpiliplus.SKIP_TO"
         const val ACTION_SKIP_TO_NATIVE = "io.github.haperwu.bsbforpiliplus.SKIP_TO_NATIVE"
+        const val ACTION_CALIBRATE = "io.github.haperwu.bsbforpiliplus.CALIBRATE"
         const val ACTION_SKIP_NOW_NATIVE = "io.github.haperwu.bsbforpiliplus.SKIP_NOW_NATIVE"
 
         @Volatile

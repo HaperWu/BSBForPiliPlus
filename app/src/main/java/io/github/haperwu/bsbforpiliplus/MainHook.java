@@ -49,6 +49,14 @@ import de.robv.android.xposed.callbacks.XC_LoadPackage;
  */
 public class MainHook implements IXposedHookLoadPackage {
 
+    /**
+     * Objects Flutter registered through {@code AccessibilityManager.addAccessibilityStateChangeListener}
+     * — its accessibility bridge. {@link DecorOverlay} pokes them so Flutter builds a semantics tree even
+     * though no accessibility service is installed.
+     */
+    public static final java.util.List<Object> A11Y_LISTENERS =
+            java.util.Collections.synchronizedList(new java.util.ArrayList<>());
+
     @Override
     public void handleLoadPackage(XC_LoadPackage.LoadPackageParam lpparam) {
         if (lpparam == null || lpparam.packageName == null) {
@@ -60,6 +68,8 @@ public class MainHook implements IXposedHookLoadPackage {
         try {
             install();
             installForegroundHooks();
+            installSemanticsHook();
+            installCalibrationKeys();
             registerManualSkipReceiver(lpparam);
             registerSettingsReceiver();
             XLog.i("hooks installed in " + lpparam.packageName + " (" + lpparam.processName + ")");
@@ -155,6 +165,88 @@ public class MainHook implements IXposedHookLoadPackage {
             });
         } catch (Throwable t) {
             XLog.e("foreground hooks failed", t);
+        }
+    }
+
+    /**
+     * Forces {@code AccessibilityManager#isEnabled()} to {@code true} inside the hooked process.
+     *
+     * <p>Flutter only builds its semantics tree while an accessibility client is connected, and that
+     * tree is the only place where PiliPlus' progress bar exists as a real node (Flutter sliders are
+     * published as {@code android.widget.SeekBar}). {@link DecorOverlay} reads that node's bounds to
+     * park the segment strip exactly on the bar, so we make the host process believe accessibility is
+     * on — no service is installed and nothing outside the process is affected.
+     */
+    private void installSemanticsHook() {
+        try {
+            Class<?> manager = XposedHelpers.findClassIfExists(
+                    "android.view.accessibility.AccessibilityManager", null);
+            if (manager == null) {
+                return;
+            }
+            XposedHelpers.findAndHookMethod(manager, "isEnabled", new XC_MethodHook() {
+                @Override
+                protected void afterHookedMethod(MethodHookParam param) {
+                    param.setResult(Boolean.TRUE);
+                }
+            });
+            try {
+                Class<?> listener = XposedHelpers.findClassIfExists(
+                        "android.view.accessibility.AccessibilityManager$AccessibilityStateChangeListener",
+                        null);
+                if (listener != null) {
+                    XposedHelpers.findAndHookMethod(manager, "addAccessibilityStateChangeListener",
+                            listener, new XC_MethodHook() {
+                                @Override
+                                protected void afterHookedMethod(MethodHookParam param) {
+                                    Object value = param.args == null || param.args.length == 0
+                                            ? null : param.args[0];
+                                    if (value != null && !A11Y_LISTENERS.contains(value)) {
+                                        A11Y_LISTENERS.add(value);
+                                    }
+                                }
+                            });
+                }
+            } catch (Throwable t) {
+                XLog.e("accessibility listener hook failed", t);
+            }
+            XLog.i("semantics enabled for the host process");
+        } catch (Throwable t) {
+            XLog.e("semantics hook failed", t);
+        }
+    }
+
+    /**
+     * While calibration is armed the volume keys move the strip instead of the volume: the strip lives
+     * inside PiliPlus' window, so touching it would swallow player gestures.
+     */
+    private void installCalibrationKeys() {
+        try {
+            XposedHelpers.findAndHookMethod("android.app.Activity", null, "dispatchKeyEvent",
+                    android.view.KeyEvent.class, new XC_MethodHook() {
+                        @Override
+                        protected void afterHookedMethod(MethodHookParam param) {
+                            if (param.args == null || param.args.length == 0) {
+                                return;
+                            }
+                            android.view.KeyEvent event = (android.view.KeyEvent) param.args[0];
+                            if (event == null || event.getAction() != android.view.KeyEvent.ACTION_DOWN) {
+                                return;
+                            }
+                            int code = event.getKeyCode();
+                            if (code == android.view.KeyEvent.KEYCODE_VOLUME_UP) {
+                                if (DecorOverlay.nudge(2)) {
+                                    param.setResult(Boolean.TRUE);
+                                }
+                            } else if (code == android.view.KeyEvent.KEYCODE_VOLUME_DOWN) {
+                                if (DecorOverlay.nudge(-2)) {
+                                    param.setResult(Boolean.TRUE);
+                                }
+                            }
+                        }
+                    });
+        } catch (Throwable t) {
+            XLog.e("calibration key hook failed", t);
         }
     }
 

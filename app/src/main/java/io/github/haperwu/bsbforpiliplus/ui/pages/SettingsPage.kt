@@ -60,6 +60,7 @@ fun SettingsPage(settings: Settings, innerPadding: PaddingValues) {
     var overlayHeight by remember { mutableStateOf(settings.overlayHeightDp) }
     var overlayBottom by remember { mutableStateOf(settings.overlayBottomDp) }
     var overlayOpacity by remember { mutableStateOf(settings.overlayOpacity) }
+    var calibrating by remember { mutableStateOf(settings.overlayCalibrating) }
     val exportState = rememberTextFieldState("")
     var importMessage by remember { mutableStateOf("") }
 
@@ -150,14 +151,14 @@ fun SettingsPage(settings: Settings, innerPadding: PaddingValues) {
                 InfoCard {
                     Text(
                         text = "在 PiliPlus 播放页的进度条上画出片段：赞助推广绿色、自我推广琥珀色、付费内容紫色、片头片尾蓝灰。\n" +
-                            "需要开启「BSBForPiliPlus 进度条标记」无障碍服务；它只绘制悬浮层，不读取界面内容。",
+                            "色带直接加在 PiliPlus 的 DecorView 里，不需要无障碍，也不需要悬浮窗权限。",
                         style = MiuixTheme.textStyles.footnote2,
                         color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                     )
                 }
                 SwitchPreference(
                     title = "启用进度条标记",
-                    summary = "关闭后不显示悬浮层（无障碍服务仍可留着）",
+                    summary = "关闭后不显示色带",
                     checked = overlayEnabled,
                     onCheckedChange = {
                         overlayEnabled = it
@@ -184,15 +185,28 @@ fun SettingsPage(settings: Settings, innerPadding: PaddingValues) {
                         settings.overlayHeightDp = value
                     },
                 )
+                val bottomOptions = remember(overlayBottom) {
+                    (listOf(60, 80, 96, 120, 160, 200, 240, 280) + overlayBottom).distinct().sorted()
+                }
                 OverlayDropdownPreference(
                     title = "距底部距离",
-                    summary = "对齐 PiliPlus 进度条：全屏播放时它通常在 90~120 dp 处",
-                    items = listOf("60 dp", "80 dp", "96 dp", "120 dp", "160 dp"),
-                    selectedIndex = listOf(60, 80, 96, 120, 160).indexOf(overlayBottom).coerceAtLeast(2),
+                    summary = "当前 $overlayBottom dp；用下面的校准模式可以 2 dp 一步微调",
+                    items = bottomOptions.map { "$it dp" },
+                    selectedIndex = bottomOptions.indexOf(overlayBottom).coerceAtLeast(0),
                     onSelectedIndexChange = { index ->
-                        val value = listOf(60, 80, 96, 120, 160)[index]
+                        val value = bottomOptions[index]
                         overlayBottom = value
                         settings.overlayBottomDp = value
+                    },
+                )
+                SwitchPreference(
+                    title = "校准模式（音量键移动色带）",
+                    summary = "打开后到 PiliPlus 播放页按音量上/下键（每次 2 dp），把色带压到进度条上；" +
+                        "改动会立即回写并保存，关掉本开关即可退出。当前 $overlayBottom dp",
+                    checked = calibrating,
+                    onCheckedChange = {
+                        calibrating = it
+                        settings.overlayCalibrating = it
                     },
                 )
                 OverlayDropdownPreference(

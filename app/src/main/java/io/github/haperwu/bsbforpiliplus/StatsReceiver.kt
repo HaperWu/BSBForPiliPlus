@@ -33,6 +33,17 @@ class StatsReceiver : BroadcastReceiver() {
                 .apply()
 
             Settings.ACTION_SKIP_TO -> forwardSkipTo(context, intent)
+
+            Settings.ACTION_CALIBRATE -> {
+                val dp = intent.getIntExtra("dp", -1)
+                if (dp >= 0) {
+                    settings.putInt(Keys.OVERLAY_BOTTOM_DP, dp)
+                } else {
+                    // negative value = the host gave up waiting for input
+                    settings.overlayCalibrating = false
+                }
+                settings.push()
+            }
         }
     }
 
