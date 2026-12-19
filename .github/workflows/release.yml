@@ -1,1 +1,115 @@
-bmFtZTogUmVsZWFzZSBBUEsKCm9uOgogIHB1c2g6CiAgICB0YWdzOiBbJ3YqJ10KICB3b3JrZmxvd19kaXNwYXRjaDoKCnBlcm1pc3Npb25zOgogIGNvbnRlbnRzOiB3cml0ZQoKam9iczoKICBidWlsZDoKICAgIHJ1bnMtb246IHVidW50dS1sYXRlc3QKICAgIHN0ZXBzOgogICAgICAtIHVzZXM6IGFjdGlvbnMvY2hlY2tvdXRAdjQKCiAgICAgIC0gdXNlczogYWN0aW9ucy9zZXR1cC1qYXZhQHY0CiAgICAgICAgd2l0aDoKICAgICAgICAgIGRpc3RyaWJ1dGlvbjogdGVtdXJpbgogICAgICAgICAgamF2YS12ZXJzaW9uOiAnMjEnCgogICAgICAtIG5hbWU6IEluc3RhbGwgU0RLIHBsYXRmb3JtIDM3LjIgYW5kIGJ1aWxkLXRvb2xzIDM3CiAgICAgICAgIyBSdW5uZXJzIHNoaXAgYW4gU0RLIGFscmVhZHk7IHNldHVwLWFuZHJvaWRAdjMgYWJvcnRzIG9uIHRoZSBsaWNlbnNlIHByb21wdCwgc28gZHJpdmUKICAgICAgICAjIHNka21hbmFnZXIgZGlyZWN0bHkgaW5zdGVhZC4KICAgICAgICBydW46IHwKICAgICAgICAgIHNldCAtZQogICAgICAgICAgU0RLPSIke0FORFJPSURfU0RLX1JPT1Q6LSR7QU5EUk9JRF9IT01FOi0vdXNyL2xvY2FsL2xpYi9hbmRyb2lkL3Nka319IgogICAgICAgICAgZWNobyAiQU5EUk9JRF9IT01FPSRTREsiID4+ICIkR0lUSFVCX0VOViIKICAgICAgICAgIGVjaG8gIkFORFJPSURfU0RLX1JPT1Q9JFNESyIgPj4gIiRHSVRIVUJfRU5WIgogICAgICAgICAgU0RLTUFOQUdFUj0iJChscyAtZCAiJFNESyIvY21kbGluZS10b29scy8qL2Jpbi9zZGttYW5hZ2VyIDI+L2Rldi9udWxsIHwgc29ydCAtViB8IHRhaWwgLTEpIgogICAgICAgICAgZWNobyAidXNpbmcgJFNES01BTkFHRVIiCiAgICAgICAgICB5ZXMgfCAiJFNES01BTkFHRVIiIC0tbGljZW5zZXMgPiAvZGV2L251bGwgfHwgdHJ1ZQogICAgICAgICAgIiRTREtNQU5BR0VSIiAtLWluc3RhbGwgInBsYXRmb3JtczthbmRyb2lkLTM3LjIiICJidWlsZC10b29sczszNy4wLjAiCiAgICAgICAgICBscyAiJFNESy9wbGF0Zm9ybXMiICIkU0RLL2J1aWxkLXRvb2xzIgoKICAgICAgLSB1c2VzOiBncmFkbGUvYWN0aW9ucy9zZXR1cC1ncmFkbGVAdjQKICAgICAgICB3aXRoOgogICAgICAgICAgZ3JhZGxlLXZlcnNpb246ICc5LjkuMicKCiAgICAgIC0gbmFtZTogUHJlcGFyZSBzaWduaW5nIGtleXN0b3JlCiAgICAgICAgZW52OgogICAgICAgICAgS0VZU1RPUkVfQkFTRTY0OiAke3sgc2VjcmV0cy5LRVlTVE9SRV9CQVNFNjQgfX0KICAgICAgICBydW46IHwKICAgICAgICAgIHNldCAtZQogICAgICAgICAgS1M9IiRSVU5ORVJfVEVNUC9yZWxlYXNlLmprcyIKICAgICAgICAgIGlmIFsgLW4gIiRLRVlTVE9SRV9CQVNFNjQiIF07IHRoZW4KICAgICAgICAgICAgZWNobyAiJEtFWVNUT1JFX0JBU0U2NCIgfCBiYXNlNjQgLWQgPiAiJEtTIgogICAgICAgICAgICBlY2hvICJ1c2luZyBrZXlzdG9yZSBmcm9tIHJlcG9zaXRvcnkgc2VjcmV0cyIKICAgICAgICAgIGVsc2UKICAgICAgICAgICAga2V5dG9vbCAtZ2Vua2V5cGFpciAta2V5c3RvcmUgIiRLUyIgLWFsaWFzIGJzYiBcCiAgICAgICAgICAgICAgLXN0b3JlcGFzcyBic2Jmb3JwaWxpcGx1cyAta2V5cGFzcyBic2Jmb3JwaWxpcGx1cyBcCiAgICAgICAgICAgICAgLWtleWFsZyBSU0EgLWtleXNpemUgMjA0OCAtdmFsaWRpdHkgMTAwMDAgXAogICAgICAgICAgICAgIC1kbmFtZSAiQ049QlNCRm9yUGlsaVBsdXMsIE89SGFwZXJXdSIKICAgICAgICAgICAgZWNobyAiOjp3YXJuaW5nOjpObyBLRVlTVE9SRV9CQVNFNjQgc2VjcmV0IHNldCAtIHNpZ25lZCB3aXRoIGEgdGhyb3dhd2F5IGtleSwgc28gdGhpcyBBUEsgY2Fubm90IHVwZ3JhZGUgYW4gZXhpc3RpbmcgaW5zdGFsbCIKICAgICAgICAgIGZpCgogICAgICAtIG5hbWU6IEJ1aWxkIHJlbGVhc2UgQVBLCiAgICAgICAgZW52OgogICAgICAgICAgQlNCX0tFWVNUT1JFOiAke3sgcnVubmVyLnRlbXAgfX0vcmVsZWFzZS5qa3MKICAgICAgICAgIEJTQl9TVE9SRV9QQVNTV09SRDogJHt7IHNlY3JldHMuU1RPUkVfUEFTU1dPUkQgfHwgJ2JzYmZvcnBpbGlwbHVzJyB9fQogICAgICAgICAgQlNCX0tFWV9BTElBUzogJHt7IHNlY3JldHMuS0VZX0FMSUFTIHx8ICdic2InIH19CiAgICAgICAgICBCU0JfS0VZX1BBU1NXT1JEOiAke3sgc2VjcmV0cy5LRVlfUEFTU1dPUkQgfHwgJ2JzYmZvcnBpbGlwbHVzJyB9fQogICAgICAgIHJ1bjogZ3JhZGxlIDphcHA6YXNzZW1ibGVSZWxlYXNlIC0tbm8tZGFlbW9uCgogICAgICAtIG5hbWU6IENvbGxlY3QgYXJ0aWZhY3QKICAgICAgICBydW46IHwKICAgICAgICAgIHNldCAtZQogICAgICAgICAgVkVSU0lPTj0kKGdyZXAgLW9QICd2ZXJzaW9uTmFtZSA9ICJcS1teIl0rJyBhcHAvYnVpbGQuZ3JhZGxlLmt0cykKICAgICAgICAgIG1rZGlyIC1wIG91dAogICAgICAgICAgY3AgYXBwL2J1aWxkL291dHB1dHMvYXBrL3JlbGVhc2UvYXBwLXJlbGVhc2UuYXBrICJvdXQvQlNCRm9yUGlsaVBsdXMtJFZFUlNJT04uYXBrIgoKICAgICAgLSB1c2VzOiBhY3Rpb25zL3VwbG9hZC1hcnRpZmFjdEB2NAogICAgICAgIHdpdGg6CiAgICAgICAgICBuYW1lOiBCU0JGb3JQaWxpUGx1cy1hcGsKICAgICAgICAgIHBhdGg6IG91dC8qLmFwawoKICAgICAgLSBuYW1lOiBBdHRhY2ggQVBLIHRvIHRoZSBHaXRIdWIgcmVsZWFzZQogICAgICAgIGlmOiBzdGFydHNXaXRoKGdpdGh1Yi5yZWYsICdyZWZzL3RhZ3MvdicpCiAgICAgICAgdXNlczogc29mdHByb3BzL2FjdGlvbi1naC1yZWxlYXNlQHYyCiAgICAgICAgd2l0aDoKICAgICAgICAgIGZpbGVzOiBvdXQvKi5hcGsKCiAgICAgIC0gbmFtZTogTWlycm9yIHRoZSBBUEsgaW50byB0aGUgWHBvc2VkIG1vZHVsZSByZXBvc2l0b3J5CiAgICAgICAgaWY6IHN0YXJ0c1dpdGgoZ2l0aHViLnJlZiwgJ3JlZnMvdGFncy92JykKICAgICAgICBlbnY6CiAgICAgICAgICBUT0tFTjogJHt7IHNlY3JldHMuWFBPU0VEX1JFUE9fVE9LRU4gfX0KICAgICAgICBydW46IHwKICAgICAgICAgIHNldCAtZQogICAgICAgICAgaWYgWyAteiAiJFRPS0VOIiBdOyB0aGVuCiAgICAgICAgICAgIGVjaG8gIlhQT1NFRF9SRVBPX1RPS0VOIGlzIG5vdCBzZXQsIHNraXBwaW5nIHRoZSBYcG9zZWQgcmVwb3NpdG9yeSBtaXJyb3IiCiAgICAgICAgICAgIGV4aXQgMAogICAgICAgICAgZmkKICAgICAgICAgIFRBUkdFVD0iWHBvc2VkLU1vZHVsZXMtUmVwby9pby5naXRodWIuaGFwZXJ3dS5ic2Jmb3JwaWxpcGx1cyIKICAgICAgICAgIEJBREdJTkc9JChscyAiJEFORFJPSURfU0RLX1JPT1QiL2J1aWxkLXRvb2xzLyovYWFwdDIgfCBzb3J0IC1WIHwgdGFpbCAtMSkKICAgICAgICAgIFZFUlNJT05fTkFNRT0kKCIkQkFER0lORyIgZHVtcCBiYWRnaW5nIG91dC8qLmFwayB8IGdyZXAgLW9QICJ2ZXJzaW9uTmFtZT0nXEtbXiddKyIpCiAgICAgICAgICBWRVJTSU9OX0NPREU9JCgiJEJBREdJTkciIGR1bXAgYmFkZ2luZyBvdXQvKi5hcGsgfCBncmVwIC1vUCAidmVyc2lvbkNvZGU9J1xLW14nXSsiKQogICAgICAgICAgVEFHPSIkVkVSU0lPTl9DT0RFLSRWRVJTSU9OX05BTUUiCiAgICAgICAgICBBUEk9aHR0cHM6Ly9hcGkuZ2l0aHViLmNvbQogICAgICAgICAgQVVUSD0iQXV0aG9yaXphdGlvbjogdG9rZW4gJFRPS0VOIgogICAgICAgICAgUkVMRUFTRV9JRD0kKGN1cmwgLXMgLUggIiRBVVRIIiAiJEFQSS9yZXBvcy8kVEFSR0VUL3JlbGVhc2VzL3RhZ3MvJFRBRyIgXAogICAgICAgICAgICB8IHB5dGhvbjMgLWMgImltcG9ydCBqc29uLHN5cztwcmludChqc29uLmxvYWQoc3lzLnN0ZGluKS5nZXQoJ2lkJywnJykpIikKICAgICAgICAgIGlmIFsgLXogIiRSRUxFQVNFX0lEIiBdOyB0aGVuCiAgICAgICAgICAgIEJPRFk9JChweXRob24zIC1jICdpbXBvcnQganNvbixzeXM7IHQ9c3lzLmFyZ3ZbMV07IHByaW50KGpzb24uZHVtcHMoeyJ0YWdfbmFtZSI6IHQsICJuYW1lIjogdC5zcGxpdCgiLSIsMSlbMV0sICJib2R5IjogIkF1dG9tYXRlZCBtaXJyb3Igb2YgdGhlIEdpdEh1YiByZWxlYXNlLiIsICJkcmFmdCI6IEZhbHNlLCAicHJlcmVsZWFzZSI6IEZhbHNlfSkpJyAiJFRBRyIpCiAgICAgICAgICAgIFJFTEVBU0VfSUQ9JChjdXJsIC1zIC1YIFBPU1QgLUggIiRBVVRIIiAtSCAiQWNjZXB0OiBhcHBsaWNhdGlvbi92bmQuZ2l0aHViK2pzb24iIFwKICAgICAgICAgICAgICAiJEFQSS9yZXBvcy8kVEFSR0VUL3JlbGVhc2VzIiAtZCAiJEJPRFkiIFwKICAgICAgICAgICAgICB8IHB5dGhvbjMgLWMgImltcG9ydCBqc29uLHN5cztwcmludChqc29uLmxvYWQoc3lzLnN0ZGluKS5nZXQoJ2lkJywnJykpIikKICAgICAgICAgIGZpCiAgICAgICAgICBpZiBbIC16ICIkUkVMRUFTRV9JRCIgXTsgdGhlbgogICAgICAgICAgICBlY2hvICJjb3VsZCBub3QgY3JlYXRlIG9yIGZpbmQgdGhlIHJlbGVhc2UgJFRBRyI7IGV4aXQgMQogICAgICAgICAgZmkKICAgICAgICAgIEFQSz0kKGxzIG91dC8qLmFwayB8IGhlYWQgLTEpCiAgICAgICAgICBjdXJsIC1zIC1YIFBPU1QgLUggIiRBVVRIIiAtSCAiQ29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi92bmQuYW5kcm9pZC5wYWNrYWdlLWFyY2hpdmUiIFwKICAgICAgICAgICAgLS1kYXRhLWJpbmFyeSAiQCRBUEsiIFwKICAgICAgICAgICAgImh0dHBzOi8vdXBsb2Fkcy5naXRodWIuY29tL3JlcG9zLyRUQVJHRVQvcmVsZWFzZXMvJFJFTEVBU0VfSUQvYXNzZXRzP25hbWU9JChiYXNlbmFtZSAiJEFQSyIpIiBcCiAgICAgICAgICAgIHwgcHl0aG9uMyAtYyAiaW1wb3J0IGpzb24sc3lzO2Q9anNvbi5sb2FkKHN5cy5zdGRpbik7cHJpbnQoJ21pcnJvcmVkJywgZC5nZXQoJ25hbWUnKSwgZC5nZXQoJ3N0YXRlJyksIGQuZ2V0KCdtZXNzYWdlJywnJykpIgo=
+name: Release APK
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install SDK platform 37.2 and build-tools 37
+        # Runners ship an SDK already; setup-android@v3 aborts on the license prompt, so drive
+        # sdkmanager directly instead.
+        run: |
+          set -e
+          SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          SDKMANAGER="$(ls -d "$SDK"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | sort -V | tail -1)"
+          echo "using $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" --install "platforms;android-37.2" "build-tools;37.0.0"
+          ls "$SDK/platforms" "$SDK/build-tools"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.9.2'
+
+      - name: Prepare signing keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          set -e
+          KS="$RUNNER_TEMP/release.jks"
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$KS"
+            echo "using keystore from repository secrets"
+          else
+            keytool -genkeypair -keystore "$KS" -alias bsb \
+              -storepass bsbforpiliplus -keypass bsbforpiliplus \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=BSBForPiliPlus, O=HaperWu"
+            echo "::warning::No KEYSTORE_BASE64 secret set - signed with a throwaway key, so this APK cannot upgrade an existing install"
+          fi
+
+      - name: Build release APK
+        env:
+          BSB_KEYSTORE: ${{ runner.temp }}/release.jks
+          BSB_STORE_PASSWORD: ${{ secrets.STORE_PASSWORD || 'bsbforpiliplus' }}
+          BSB_KEY_ALIAS: ${{ secrets.KEY_ALIAS || 'bsb' }}
+          BSB_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD || 'bsbforpiliplus' }}
+        run: gradle :app:assembleRelease --no-daemon
+
+      - name: Collect artifact
+        run: |
+          set -e
+          VERSION=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
+          mkdir -p out
+          cp app/build/outputs/apk/release/app-release.apk "out/BSBForPiliPlus-$VERSION.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BSBForPiliPlus-apk
+          path: out/*.apk
+
+      - name: Attach APK to the GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: out/*.apk
+
+      - name: Mirror the APK into the Xposed module repository
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          TOKEN: ${{ secrets.XPOSED_REPO_TOKEN }}
+        run: |
+          set -e
+          if [ -z "$TOKEN" ]; then
+            echo "XPOSED_REPO_TOKEN is not set, skipping the Xposed repository mirror"
+            exit 0
+          fi
+          TARGET="Xposed-Modules-Repo/io.github.haperwu.bsbforpiliplus"
+          BADGING=$(ls "$ANDROID_SDK_ROOT"/build-tools/*/aapt2 | sort -V | tail -1)
+          VERSION_NAME=$("$BADGING" dump badging out/*.apk | grep -oP "versionName='\K[^']+")
+          VERSION_CODE=$("$BADGING" dump badging out/*.apk | grep -oP "versionCode='\K[^']+")
+          TAG="$VERSION_CODE-$VERSION_NAME"
+          API=https://api.github.com
+          AUTH="Authorization: token $TOKEN"
+          RELEASE_ID=$(curl -s -H "$AUTH" "$API/repos/$TARGET/releases/tags/$TAG" \
+            | python3 -c "import json,sys;print(json.load(sys.stdin).get('id',''))")
+          if [ -z "$RELEASE_ID" ]; then
+            BODY=$(python3 -c 'import json,sys; t=sys.argv[1]; print(json.dumps({"tag_name": t, "name": t.split("-",1)[1], "body": "Automated mirror of the GitHub release.", "draft": False, "prerelease": False}))' "$TAG")
+            RELEASE_ID=$(curl -s -X POST -H "$AUTH" -H "Accept: application/vnd.github+json" \
+              "$API/repos/$TARGET/releases" -d "$BODY" \
+              | python3 -c "import json,sys;print(json.load(sys.stdin).get('id',''))")
+          fi
+          if [ -z "$RELEASE_ID" ]; then
+            echo "could not create or find the release $TAG"; exit 1
+          fi
+          APK=$(ls out/*.apk | head -1)
+          curl -s -X POST -H "$AUTH" -H "Content-Type: application/vnd.android.package-archive" \
+            --data-binary "@$APK" \
+            "https://uploads.github.com/repos/$TARGET/releases/$RELEASE_ID/assets?name=$(basename "$APK")" \
+            | python3 -c "import json,sys;d=json.load(sys.stdin);print('mirrored', d.get('name'), d.get('state'), d.get('message',''))"
