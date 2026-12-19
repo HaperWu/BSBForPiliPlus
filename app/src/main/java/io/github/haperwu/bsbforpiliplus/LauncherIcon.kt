@@ -1,1 +1,28 @@
-cGFja2FnZSBpby5naXRodWIuaGFwZXJ3dS5ic2Jmb3JwaWxpcGx1cwoKaW1wb3J0IGFuZHJvaWQuY29udGVudC5Db21wb25lbnROYW1lCmltcG9ydCBhbmRyb2lkLmNvbnRlbnQuQ29udGV4dAppbXBvcnQgYW5kcm9pZC5jb250ZW50LnBtLlBhY2thZ2VNYW5hZ2VyCgovKioKICogU2hvd3Mgb3IgaGlkZXMgdGhlIGRlc2t0b3AgaWNvbiBieSB0b2dnbGluZyB0aGUgTGF1bmNoZXJBbGlhcyBhY3Rpdml0eS1hbGlhcy4KICogTWFpbkFjdGl2aXR5IGl0c2VsZiBzdGF5cyBlbmFibGVkLCBzbyBleHBsaWNpdCBsYXVuY2hlcyBrZWVwIHdvcmtpbmcgd2hpbGUgdGhlIGljb24gaXMgaGlkZGVuLgogKi8Kb2JqZWN0IExhdW5jaGVySWNvbiB7CiAgICBwcml2YXRlIGNvbnN0IHZhbCBBTElBUyA9ICJpby5naXRodWIuaGFwZXJ3dS5ic2Jmb3JwaWxpcGx1cy5MYXVuY2hlckFsaWFzIgoKICAgIGZ1biBhcHBseShjb250ZXh0OiBDb250ZXh0LCBoaWRkZW46IEJvb2xlYW4pIHsKICAgICAgICB2YWwgcG0gPSBjb250ZXh0LnBhY2thZ2VNYW5hZ2VyCiAgICAgICAgdmFsIGNvbXBvbmVudCA9IENvbXBvbmVudE5hbWUoY29udGV4dC5wYWNrYWdlTmFtZSwgQUxJQVMpCiAgICAgICAgdmFsIHdhbnRlZCA9IGlmIChoaWRkZW4pIHsKICAgICAgICAgICAgUGFja2FnZU1hbmFnZXIuQ09NUE9ORU5UX0VOQUJMRURfU1RBVEVfRElTQUJMRUQKICAgICAgICB9IGVsc2UgewogICAgICAgICAgICBQYWNrYWdlTWFuYWdlci5DT01QT05FTlRfRU5BQkxFRF9TVEFURV9FTkFCTEVECiAgICAgICAgfQogICAgICAgIHJ1bkNhdGNoaW5nIHsKICAgICAgICAgICAgaWYgKHBtLmdldENvbXBvbmVudEVuYWJsZWRTZXR0aW5nKGNvbXBvbmVudCkgIT0gd2FudGVkKSB7CiAgICAgICAgICAgICAgICBwbS5zZXRDb21wb25lbnRFbmFibGVkU2V0dGluZyhjb21wb25lbnQsIHdhbnRlZCwgUGFja2FnZU1hbmFnZXIuRE9OVF9LSUxMX0FQUCkKICAgICAgICAgICAgfQogICAgICAgIH0KICAgIH0KfQo=
+package io.github.haperwu.bsbforpiliplus
+
+import android.content.ComponentName
+import android.content.Context
+import android.content.pm.PackageManager
+
+/**
+ * Shows or hides the desktop icon by toggling the LauncherAlias activity-alias.
+ * MainActivity itself stays enabled, so explicit launches keep working while the icon is hidden.
+ */
+object LauncherIcon {
+    private const val ALIAS = "io.github.haperwu.bsbforpiliplus.LauncherAlias"
+
+    fun apply(context: Context, hidden: Boolean) {
+        val pm = context.packageManager
+        val component = ComponentName(context.packageName, ALIAS)
+        val wanted = if (hidden) {
+            PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+        } else {
+            PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+        }
+        runCatching {
+            if (pm.getComponentEnabledSetting(component) != wanted) {
+                pm.setComponentEnabledSetting(component, wanted, PackageManager.DONT_KILL_APP)
+            }
+        }
+    }
+}

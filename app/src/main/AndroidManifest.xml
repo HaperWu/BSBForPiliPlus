@@ -1,1 +1,83 @@
-PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPG1hbmlmZXN0IHhtbG5zOmFuZHJvaWQ9Imh0dHA6Ly9zY2hlbWFzLmFuZHJvaWQuY29tL2Fway9yZXMvYW5kcm9pZCI+CgogICAgPHVzZXMtcGVybWlzc2lvbiBhbmRyb2lkOm5hbWU9ImFuZHJvaWQucGVybWlzc2lvbi5JTlRFUk5FVCIgLz4KICAgIDx1c2VzLXBlcm1pc3Npb24gYW5kcm9pZDpuYW1lPSJhbmRyb2lkLnBlcm1pc3Npb24uQUNDRVNTX05FVFdPUktfU1RBVEUiIC8+CiAgICA8dXNlcy1wZXJtaXNzaW9uIGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5wZXJtaXNzaW9uLlBPU1RfTk9USUZJQ0FUSU9OUyIgLz4KCiAgICA8YXBwbGljYXRpb24KICAgICAgICBhbmRyb2lkOmFsbG93QmFja3VwPSJmYWxzZSIKICAgICAgICBhbmRyb2lkOmljb249IkBkcmF3YWJsZS9pY19sYXVuY2hlciIKICAgICAgICBhbmRyb2lkOmxhYmVsPSJAc3RyaW5nL2FwcF9uYW1lIgogICAgICAgIGFuZHJvaWQ6c3VwcG9ydHNSdGw9InRydWUiCiAgICAgICAgYW5kcm9pZDp0aGVtZT0iQHN0eWxlL0FwcFRoZW1lIgogICAgICAgIGFuZHJvaWQ6dXNlc0NsZWFydGV4dFRyYWZmaWM9InRydWUiPgoKICAgICAgICA8YWN0aXZpdHkKICAgICAgICAgICAgYW5kcm9pZDpuYW1lPSIudWkuTWFpbkFjdGl2aXR5IgogICAgICAgICAgICBhbmRyb2lkOmNvbmZpZ0NoYW5nZXM9Im9yaWVudGF0aW9ufHNjcmVlblNpemV8c2NyZWVuTGF5b3V0fGtleWJvYXJkSGlkZGVufHVpTW9kZXxkZW5zaXR5IgogICAgICAgICAgICBhbmRyb2lkOmV4cG9ydGVkPSJ0cnVlIgogICAgICAgICAgICBhbmRyb2lkOmxhYmVsPSJAc3RyaW5nL2FwcF9uYW1lIgogICAgICAgICAgICBhbmRyb2lkOndpbmRvd1NvZnRJbnB1dE1vZGU9ImFkanVzdFJlc2l6ZSI+CiAgICAgICAgICAgIDwhLS0gTFNQb3NlZCBNYW5hZ2VyJ3MgIm9wZW4iIGFjdGlvbiBsb29rcyBmb3IgQUNUSU9OX01BSU4gKyB0aGlzIGNhdGVnb3J5IGZpcnN0CiAgICAgICAgICAgICAgICAgKEFwcEhlbHBlci5TRVRUSU5HU19DQVRFR09SWSksIGJlZm9yZSBmYWxsaW5nIGJhY2sgdG8gQ0FURUdPUllfSU5GTyBvcgogICAgICAgICAgICAgICAgIENBVEVHT1JZX0xBVU5DSEVSLiBJdCBpcyBhbHdheXMgZW5hYmxlZCwgc28gdGhlIG1vZHVsZSBzdGF5cyBsYXVuY2hhYmxlIGZyb20KICAgICAgICAgICAgICAgICBMU1Bvc2VkIGV2ZW4gd2hpbGUgdGhlIGxhdW5jaGVyIGFsaWFzIGlzIGhpZGRlbi4gLS0+CiAgICAgICAgICAgIDxpbnRlbnQtZmlsdGVyPgogICAgICAgICAgICAgICAgPGFjdGlvbiBhbmRyb2lkOm5hbWU9ImFuZHJvaWQuaW50ZW50LmFjdGlvbi5NQUlOIiAvPgogICAgICAgICAgICAgICAgPGNhdGVnb3J5IGFuZHJvaWQ6bmFtZT0iZGUucm9idi5hbmRyb2lkLnhwb3NlZC5jYXRlZ29yeS5NT0RVTEVfU0VUVElOR1MiIC8+CiAgICAgICAgICAgIDwvaW50ZW50LWZpbHRlcj4KICAgICAgICA8L2FjdGl2aXR5PgoKICAgICAgICA8IS0tIFRoZSBsYXVuY2hlciBlbnRyeSBpcyBhIHNlcGFyYXRlIGFsaWFzIHNvIHRoZSBpY29uIGNhbiBiZSBoaWRkZW4gb3IgcmVzdG9yZWQKICAgICAgICAgICAgIHdpdGhvdXQgdG91Y2hpbmcgTWFpbkFjdGl2aXR5IGl0c2VsZi4gTWFpbkFjdGl2aXR5IHN0YXlzIGV4cG9ydGVkIGFuZCByZWFjaGFibGUKICAgICAgICAgICAgIHRocm91Z2ggYW4gZXhwbGljaXQgY29tcG9uZW50IChhZGIgLyBMU1Bvc2VkIG1vZHVsZSBwYWdlKS4gLS0+CiAgICAgICAgPGFjdGl2aXR5LWFsaWFzCiAgICAgICAgICAgIGFuZHJvaWQ6bmFtZT0iLkxhdW5jaGVyQWxpYXMiCiAgICAgICAgICAgIGFuZHJvaWQ6dGFyZ2V0QWN0aXZpdHk9Ii51aS5NYWluQWN0aXZpdHkiCiAgICAgICAgICAgIGFuZHJvaWQ6ZW5hYmxlZD0idHJ1ZSIKICAgICAgICAgICAgYW5kcm9pZDpleHBvcnRlZD0idHJ1ZSIKICAgICAgICAgICAgYW5kcm9pZDppY29uPSJAZHJhd2FibGUvaWNfbGF1bmNoZXIiCiAgICAgICAgICAgIGFuZHJvaWQ6bGFiZWw9IkBzdHJpbmcvYXBwX25hbWUiPgogICAgICAgICAgICA8aW50ZW50LWZpbHRlcj4KICAgICAgICAgICAgICAgIDxhY3Rpb24gYW5kcm9pZDpuYW1lPSJhbmRyb2lkLmludGVudC5hY3Rpb24uTUFJTiIgLz4KICAgICAgICAgICAgICAgIDxjYXRlZ29yeSBhbmRyb2lkOm5hbWU9ImFuZHJvaWQuaW50ZW50LmNhdGVnb3J5LkxBVU5DSEVSIiAvPgogICAgICAgICAgICA8L2ludGVudC1maWx0ZXI+CiAgICAgICAgPC9hY3Rpdml0eS1hbGlhcz4KCiAgICAgICAgPHByb3ZpZGVyCiAgICAgICAgICAgIGFuZHJvaWQ6bmFtZT0iLkNvbmZpZ1Byb3ZpZGVyIgogICAgICAgICAgICBhbmRyb2lkOmF1dGhvcml0aWVzPSJpby5naXRodWIuaGFwZXJ3dS5ic2Jmb3JwaWxpcGx1cy5jb25maWciCiAgICAgICAgICAgIGFuZHJvaWQ6ZXhwb3J0ZWQ9InRydWUiCiAgICAgICAgICAgIGFuZHJvaWQ6ZW5hYmxlZD0idHJ1ZSIgLz4KCiAgICAgICAgPHJlY2VpdmVyCiAgICAgICAgICAgIGFuZHJvaWQ6bmFtZT0iLlN0YXRzUmVjZWl2ZXIiCiAgICAgICAgICAgIGFuZHJvaWQ6ZXhwb3J0ZWQ9InRydWUiPgogICAgICAgICAgICA8aW50ZW50LWZpbHRlcj4KICAgICAgICAgICAgICAgIDxhY3Rpb24gYW5kcm9pZDpuYW1lPSJpby5naXRodWIuaGFwZXJ3dS5ic2Jmb3JwaWxpcGx1cy5TVEFUUyIgLz4KICAgICAgICAgICAgICAgIDxhY3Rpb24gYW5kcm9pZDpuYW1lPSJpby5naXRodWIuaGFwZXJ3dS5ic2Jmb3JwaWxpcGx1cy5DVVJSRU5UIiAvPgogICAgICAgICAgICAgICAgPGFjdGlvbiBhbmRyb2lkOm5hbWU9ImlvLmdpdGh1Yi5oYXBlcnd1LmJzYmZvcnBpbGlwbHVzLlNLSVBfTk9XIiAvPgogICAgICAgICAgICAgICAgPGFjdGlvbiBhbmRyb2lkOm5hbWU9ImlvLmdpdGh1Yi5oYXBlcnd1LmJzYmZvcnBpbGlwbHVzLlNLSVBfVE8iIC8+CiAgICAgICAgICAgICAgICA8YWN0aW9uIGFuZHJvaWQ6bmFtZT0iaW8uZ2l0aHViLmhhcGVyd3UuYnNiZm9ycGlsaXBsdXMuRk9SRUdST1VORCIgLz4KICAgICAgICAgICAgICAgIDxhY3Rpb24gYW5kcm9pZDpuYW1lPSJpby5naXRodWIuaGFwZXJ3dS5ic2Jmb3JwaWxpcGx1cy5TRVRUSU5HUyIgLz4KICAgICAgICAgICAgICAgIDxhY3Rpb24gYW5kcm9pZDpuYW1lPSJpby5naXRodWIuaGFwZXJ3dS5ic2Jmb3JwaWxpcGx1cy5DQUxJQlJBVEUiIC8+CiAgICAgICAgICAgIDwvaW50ZW50LWZpbHRlcj4KICAgICAgICA8L3JlY2VpdmVyPgoKICAgICAgICA8bWV0YS1kYXRhCiAgICAgICAgICAgIGFuZHJvaWQ6bmFtZT0ieHBvc2VkbW9kdWxlIgogICAgICAgICAgICBhbmRyb2lkOnZhbHVlPSJ0cnVlIiAvPgogICAgICAgIDxtZXRhLWRhdGEKICAgICAgICAgICAgYW5kcm9pZDpuYW1lPSJ4cG9zZWRkZXNjcmlwdGlvbiIKICAgICAgICAgICAgYW5kcm9pZDp2YWx1ZT0iQHN0cmluZy94cG9zZWRfZGVzY3JpcHRpb24iIC8+CiAgICAgICAgPG1ldGEtZGF0YQogICAgICAgICAgICBhbmRyb2lkOm5hbWU9Inhwb3NlZG1pbnZlcnNpb24iCiAgICAgICAgICAgIGFuZHJvaWQ6dmFsdWU9IjgyIiAvPgogICAgICAgIDxtZXRhLWRhdGEKICAgICAgICAgICAgYW5kcm9pZDpuYW1lPSJ4cG9zZWRzY29wZSIKICAgICAgICAgICAgYW5kcm9pZDpyZXNvdXJjZT0iQGFycmF5L3hwb3NlZF9zY29wZSIgLz4KCgogICAgPC9hcHBsaWNhdGlvbj4KPC9tYW5pZmVzdD4K
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:allowBackup="false"
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme"
+        android:usesCleartextTraffic="true">
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode|density"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:windowSoftInputMode="adjustResize">
+            <!-- LSPosed Manager's "open" action looks for ACTION_MAIN + this category first
+                 (AppHelper.SETTINGS_CATEGORY), before falling back to CATEGORY_INFO or
+                 CATEGORY_LAUNCHER. It is always enabled, so the module stays launchable from
+                 LSPosed even while the launcher alias is hidden. -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="de.robv.android.xposed.category.MODULE_SETTINGS" />
+            </intent-filter>
+        </activity>
+
+        <!-- The launcher entry is a separate alias so the icon can be hidden or restored
+             without touching MainActivity itself. MainActivity stays exported and reachable
+             through an explicit component (adb / LSPosed module page). -->
+        <activity-alias
+            android:name=".LauncherAlias"
+            android:targetActivity=".ui.MainActivity"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@drawable/ic_launcher"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <provider
+            android:name=".ConfigProvider"
+            android:authorities="io.github.haperwu.bsbforpiliplus.config"
+            android:exported="true"
+            android:enabled="true" />
+
+        <receiver
+            android:name=".StatsReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="io.github.haperwu.bsbforpiliplus.STATS" />
+                <action android:name="io.github.haperwu.bsbforpiliplus.CURRENT" />
+                <action android:name="io.github.haperwu.bsbforpiliplus.SKIP_NOW" />
+                <action android:name="io.github.haperwu.bsbforpiliplus.SKIP_TO" />
+                <action android:name="io.github.haperwu.bsbforpiliplus.FOREGROUND" />
+                <action android:name="io.github.haperwu.bsbforpiliplus.SETTINGS" />
+                <action android:name="io.github.haperwu.bsbforpiliplus.CALIBRATE" />
+            </intent-filter>
+        </receiver>
+
+        <meta-data
+            android:name="xposedmodule"
+            android:value="true" />
+        <meta-data
+            android:name="xposeddescription"
+            android:value="@string/xposed_description" />
+        <meta-data
+            android:name="xposedminversion"
+            android:value="82" />
+        <meta-data
+            android:name="xposedscope"
+            android:resource="@array/xposed_scope" />
+
+
+    </application>
+</manifest>
