@@ -62,6 +62,9 @@ fun SettingsPage(settings: Settings, innerPadding: PaddingValues) {
     var overlayBottom by remember { mutableStateOf(settings.overlayBottomDp) }
     var overlayOpacity by remember { mutableStateOf(settings.overlayOpacity) }
     var calibrating by remember { mutableStateOf(settings.overlayCalibrating) }
+    var overlayMode by remember { mutableStateOf(settings.overlayMode) }
+    val bottomPinned = overlayMode == "bottom"
+    val effectiveBottom = if (bottomPinned) 0 else overlayBottom
     val exportState = rememberTextFieldState("")
     var importMessage by remember { mutableStateOf("") }
 
@@ -186,13 +189,13 @@ fun SettingsPage(settings: Settings, innerPadding: PaddingValues) {
                         settings.overlayHeightDp = value
                     },
                 )
-                val bottomOptions = remember(overlayBottom) {
-                    (listOf(60, 80, 96, 120, 160, 200, 240, 280) + overlayBottom).distinct().sorted()
+                val bottomOptions = remember(effectiveBottom, bottomPinned) {
+                    if (bottomPinned) listOf(0)
+                    else (listOf(60, 80, 96, 120, 160, 200, 240, 280) + effectiveBottom).distinct().sorted()
                 }
-                var overlayMode by remember { mutableStateOf(settings.overlayMode) }
                 OverlayDropdownPreference(
                     title = "位置档位",
-                    summary = "给每一档各存一套偏移；自动识别靠状态栏是否隐藏。「始终置底」固定贴在窗口最下沿，不受校准影响",
+                    summary = "给每一档各存一套偏移；自动识别靠状态栏是否隐藏。「始终置底」固定贴在窗口最下沿，偏移恒为 0 dp",
                     items = listOf("自动识别", "始终播放页", "始终全屏", "始终置底"),
                     selectedIndex = when (overlayMode) {
                         "page" -> 1
@@ -208,13 +211,19 @@ fun SettingsPage(settings: Settings, innerPadding: PaddingValues) {
                             else -> "auto"
                         }
                         settings.overlayMode = overlayMode
+                        if (overlayMode == "bottom" && calibrating) {
+                            calibrating = false
+                            settings.overlayCalibrating = false
+                        }
                     },
                 )
                 OverlayDropdownPreference(
                     title = "距底部距离",
-                    summary = "当前 $overlayBottom dp；用下面的校准模式可以 2 dp 一步微调",
+                    summary = if (bottomPinned) "始终置底档固定为 0 dp（不参与校准，切到其它档位后再调整）"
+                    else "当前 $effectiveBottom dp；用下面的校准模式可以 2 dp 一步微调",
                     items = bottomOptions.map { "$it dp" },
-                    selectedIndex = bottomOptions.indexOf(overlayBottom).coerceAtLeast(0),
+                    selectedIndex = bottomOptions.indexOf(effectiveBottom).coerceAtLeast(0),
+                    enabled = !bottomPinned,
                     onSelectedIndexChange = { index ->
                         val value = bottomOptions[index]
                         overlayBottom = value
@@ -223,10 +232,11 @@ fun SettingsPage(settings: Settings, innerPadding: PaddingValues) {
                 )
                 SwitchPreference(
                     title = "校准模式（音量键移动色带）",
-                    summary = "打开后到 PiliPlus 播放页按音量上/下键（每次 2 dp），把色带压到进度条上；" +
-                        "改动会立即回写并保存，关掉本开关即可退出。当前 $overlayBottom dp。" +
-                        "「始终置底」档固定贴底，不参与校准",
+                    summary = if (bottomPinned) "「始终置底」档固定贴底、偏移 0 dp，不需要校准"
+                    else "打开后到 PiliPlus 播放页按音量上/下键（每次 2 dp），把色带压到进度条上；" +
+                        "改动会立即回写并保存，关掉本开关即可退出。当前 $effectiveBottom dp",
                     checked = calibrating,
+                    enabled = !bottomPinned,
                     onCheckedChange = {
                         calibrating = it
                         settings.overlayCalibrating = it
@@ -387,7 +397,7 @@ fun SettingsPage(settings: Settings, innerPadding: PaddingValues) {
                     InfoLine("依赖", "PiliPlus 保持「后台播放」开启（默认开启），否则媒体会话不更新状态")
                     InfoLine("与内置 SponsorBlock", "建议二选一，避免双方重复请求与重复跳过")
                     InfoLine("已验证", "OnePlus PKR110 / Android 16 / LSPosed 2.2.2，PiliPlus 2.2.1")
-                    InfoLine("版本", "2.0.0")
+                    InfoLine("版本", remember { runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull() ?: "?" })
                 }
             }
         }

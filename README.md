@@ -258,6 +258,7 @@ PiliPlus 的「全屏」不是新窗口，而是同一个 Activity 里换了一�
 - **始终置底**：把色带钉在窗口最下沿（不再减导航栏高度，也不参考任何缓存位置），
   适合就想在底部看一条进度眼的场景。这一档固定贴底：不读校准值、不读 `overlay_profiles`
   里可能残留的 `bottom|<宽>x<高>` 存档，校准模式下音量键也不会再移动它（音量键恢复成调音量）。
+  设置页里这一档的「距底部距离」显示为 **0 dp** 并锁定，校准开关也一并锁定；切换进这一档时会自动关掉校准。
   要微调请切到「播放页 / 全屏」档位做校准。
 - **设置同步走 ContentProvider**：模块导出 `content://io.github.haperwu.bsbforpiliplus.config/kv`，
   宿主进程每 5 秒（以及每次挂上 DecorView 时）读一次。`XSharedPreferences` 因为 SELinux
