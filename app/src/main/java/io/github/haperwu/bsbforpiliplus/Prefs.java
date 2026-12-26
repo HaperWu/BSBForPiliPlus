@@ -323,6 +323,11 @@ public final class Prefs {
 
     /** Offset for one layout, falling back to the single global value. */
     public int overlayBottomDp(String layoutKey) {
+        // "始终置底" means the window edge, full stop: neither the live calibration offset nor a
+        // profile remembered from an earlier calibration may lift the strip off the bottom.
+        if ("bottom".equals(overlayMode())) {
+            return 0;
+        }
         if (layoutKey != null && !layoutKey.isEmpty()) {
             String profiles = overlayProfiles();
             if (!profiles.isEmpty()) {
@@ -342,8 +347,7 @@ public final class Prefs {
                 }
             }
         }
-        // "bottom" means the window edge itself, so its own default offset is zero.
-        return "bottom".equals(overlayMode()) ? 0 : overlayBottomDp();
+        return overlayBottomDp();
     }
 
     public int overlayOpacity() {

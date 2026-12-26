@@ -41,7 +41,8 @@ class StatsReceiver : BroadcastReceiver() {
                 if (dp >= 0) {
                     settings.putInt(Keys.OVERLAY_BOTTOM_DP, dp)
                     val layout = intent.getStringExtra("layout")
-                    if (!layout.isNullOrEmpty()) {
+                    // "始终置底" never stores a bottom profile any more: that mode ignores offsets.
+                    if (!layout.isNullOrEmpty() && !layout.startsWith("bottom|")) {
                         settings.overlayProfiles = settings.mergeProfile(layout, dp)
                     }
                 } else {

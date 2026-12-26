@@ -192,7 +192,7 @@ fun SettingsPage(settings: Settings, innerPadding: PaddingValues) {
                 var overlayMode by remember { mutableStateOf(settings.overlayMode) }
                 OverlayDropdownPreference(
                     title = "位置档位",
-                    summary = "给每一档各存一套偏移；自动识别靠状态栏是否隐藏。「始终置底」把色带贴在窗口最下沿",
+                    summary = "给每一档各存一套偏移；自动识别靠状态栏是否隐藏。「始终置底」固定贴在窗口最下沿，不受校准影响",
                     items = listOf("自动识别", "始终播放页", "始终全屏", "始终置底"),
                     selectedIndex = when (overlayMode) {
                         "page" -> 1
@@ -224,7 +224,8 @@ fun SettingsPage(settings: Settings, innerPadding: PaddingValues) {
                 SwitchPreference(
                     title = "校准模式（音量键移动色带）",
                     summary = "打开后到 PiliPlus 播放页按音量上/下键（每次 2 dp），把色带压到进度条上；" +
-                        "改动会立即回写并保存，关掉本开关即可退出。当前 $overlayBottom dp",
+                        "改动会立即回写并保存，关掉本开关即可退出。当前 $overlayBottom dp。" +
+                        "「始终置底」档固定贴底，不参与校准",
                     checked = calibrating,
                     onCheckedChange = {
                         calibrating = it

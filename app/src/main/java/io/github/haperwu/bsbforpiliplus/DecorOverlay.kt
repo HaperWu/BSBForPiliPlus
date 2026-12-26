@@ -57,6 +57,7 @@ object DecorOverlay {
     private var lastDecor: ViewGroup? = null
     private var touchedDecor: ViewGroup? = null
     private var lastNudge = 0L
+    private var wasCalibrating = false
     private var calibrationIdleReported = false
     private var forceAttempts = 0
     private var dumpBudget = 0
@@ -111,6 +112,10 @@ object DecorOverlay {
     fun nudge(deltaDp: Int): Boolean {
         val prefs = Prefs.get()
         if (!prefs.overlayCalibrating()) {
+            return false
+        }
+        // "始终置底" is fixed to the window edge; the volume keys stay ordinary volume keys there.
+        if (prefs.overlayMode() == "bottom") {
             return false
         }
         val key = touchedDecor?.let { layoutKey(it, prefs) } ?: lastLayoutKey
@@ -180,7 +185,15 @@ object DecorOverlay {
     private fun refresh() {
         val prefs = Prefs.get()
         val engine = SkipEngine.get()
-        stopIdleCalibration(prefs, android.os.SystemClock.elapsedRealtime())
+        val calibrating = prefs.overlayCalibrating()
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (calibrating && !wasCalibrating) {
+            // Calibration was just armed (possibly before this process started, so lastNudge is 0):
+            // start the idle clock now instead of treating boot time as the last nudge.
+            lastNudge = now
+        }
+        wasCalibrating = calibrating
+        stopIdleCalibration(prefs, now)
         val enabled = prefs.overlayEnabled()
         val segments = if (enabled) engine.overlaySegments() else emptyList()
         val durationMs = engine.overlayDurationMs()
@@ -254,29 +267,44 @@ object DecorOverlay {
         syncLayout(decor, prefs)
         touchedDecor = decor
         val heightPx = dp(marker.context, prefs.overlayHeightDp())
-        val manual = calibrationDp
         val pinned = prefs.overlayMode() == "bottom"
-        // Pinned to the window edge: a remembered progress bar rect must not drag it back up.
-        val bar: Rect? = if (manual == null && !pinned) progressBarRect(decor) else null
+        val lp = marker.layoutParams as? FrameLayout.LayoutParams ?: return
+        if (pinned) {
+            // 始终置底：直接贴父容器下沿（FrameLayout 的 BOTTOM 重力会避开 DecorView 的 padding）。
+            // 不走校准值、不走历史存档，所以任何时候都在底部。
+            if (lp.gravity != Gravity.BOTTOM || lp.height != heightPx ||
+                lp.topMargin != 0 || lp.bottomMargin != 0
+            ) {
+                lp.gravity = Gravity.BOTTOM
+                lp.height = heightPx
+                lp.topMargin = 0
+                lp.bottomMargin = 0
+                marker.layoutParams = lp
+            }
+            return
+        }
+        val manual = calibrationDp
+        // Only a live calibration may override the measured bar; a pinned strip never reads it.
+        val bar: Rect? = if (manual == null) progressBarRect(decor) else null
         if (!reportedAlignment && bar != null) {
             reportedAlignment = true
             XLog.i("aligned to the progress bar at $bar")
         }
-        val lp = marker.layoutParams as? FrameLayout.LayoutParams
         val topPx = if (bar != null && bar.height() > 0) {
             bar.centerY() - heightPx / 2
         } else {
             val fallbackFromBottom = dp(marker.context, manual ?: prefs.overlayBottomDp(layoutKey(decor, prefs))) +
-                if (pinned) 0 else navigationBarHeight(marker)
+                navigationBarHeight(marker)
             decor.height - fallbackFromBottom - heightPx
         }
-        if (lp != null) {
-            if (lp.height != heightPx || lp.topMargin != topPx) {
-                lp.gravity = Gravity.TOP
-                lp.height = heightPx
-                lp.topMargin = topPx
-                marker.layoutParams = lp
-            }
+        if (lp.gravity != Gravity.TOP || lp.height != heightPx ||
+            lp.topMargin != topPx || lp.bottomMargin != 0
+        ) {
+            lp.gravity = Gravity.TOP
+            lp.height = heightPx
+            lp.topMargin = topPx
+            lp.bottomMargin = 0
+            marker.layoutParams = lp
         }
     }
 

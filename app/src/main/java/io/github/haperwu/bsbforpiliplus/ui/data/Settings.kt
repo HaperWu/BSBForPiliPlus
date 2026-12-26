@@ -251,7 +251,7 @@ class Settings(context: Context) {
     fun mergeProfile(layoutKey: String, dp: Int): String {
         val entries = overlayProfiles.split(';')
             .filter { it.isNotBlank() }
-            .filterNot { it.substringBefore(':') == layoutKey }
+            .filterNot { it.substringBefore(':') == layoutKey || it.startsWith("bottom|") }
             .toMutableList()
         entries.add("$layoutKey:$dp")
         return entries.joinToString(";")
