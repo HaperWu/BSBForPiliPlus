@@ -124,6 +124,16 @@ public final class Prefs {
 
     private long nextProviderRead;
     private boolean providerLogged;
+    private boolean providerMissingLogged;
+    private boolean cacheLoaded;
+
+    /**
+     * Cache of the last pushed config, kept in the host app's own data dir. The module app cannot
+     * be started by a broadcast on some ROMs (ColorOS blocks it) and its provider is hidden by
+     * package visibility, so without this a restarted host would fall back to defaults whenever the
+     * module UI is not alive.
+     */
+    static final String HOST_CACHE = "bsbforpiliplus_host_cache";
 
     /**
      * Pulls the module settings through its ContentProvider. XSharedPreferences cannot cross the
@@ -131,21 +141,49 @@ public final class Prefs {
      * that makes a restarted host use the user's real configuration.
      */
     private void loadFromProvider() {
+        // Check the context first: Prefs is created while the hook is being installed, before any
+        // Activity exists. Consuming the throttle window at that point would block the reload that
+        // DecorOverlay.attach() performs a few milliseconds later, and the host would stay on
+        // default settings ("auto" mode) for the rest of the session.
+        android.content.Context context = SkipEngine.currentContext();
+        if (context == null) {
+            return;
+        }
+        if (!cacheLoaded) {
+            cacheLoaded = true;
+            try {
+                String cached = context.getSharedPreferences(HOST_CACHE, android.content.Context.MODE_PRIVATE)
+                        .getString("kv", null);
+                if (cached != null && !cached.isEmpty()) {
+                    applyKv(cached);
+                    XLog.i("settings restored from the host cache (" + OVERRIDE.size() + " keys)");
+                }
+            } catch (Throwable t) {
+                XLog.w("host cache unreadable: " + t);
+            }
+        }
+        if (providerMissingLogged) {
+            // Package visibility hides the provider from this host for good; stop issuing queries
+            // that only produce "Failed to find provider info" noise in logcat.
+            return;
+        }
         long now = android.os.SystemClock.elapsedRealtime();
         if (now < nextProviderRead) {
             return;
         }
         nextProviderRead = now + 5000L;
-        android.content.Context context = SkipEngine.currentContext();
-        if (context == null) {
-            return;
-        }
         android.database.Cursor cursor = null;
         try {
             android.net.Uri uri = android.net.Uri.parse(
                     "content://io.github.haperwu.bsbforpiliplus.config/kv");
             cursor = context.getContentResolver().query(uri, null, null, null, null);
             if (cursor == null || !cursor.moveToFirst()) {
+                // PiliPlus cannot see this package (Android 11+ package visibility), so the query
+                // returns null; the SETTINGS_REQUEST broadcast is what actually delivers the config.
+                if (!providerMissingLogged) {
+                    providerMissingLogged = true;
+                    XLog.i("provider not visible from the host; waiting for the broadcast settings");
+                }
                 return;
             }
             int count = 0;
@@ -190,6 +228,14 @@ public final class Prefs {
             }
         }
         XLog.i("settings pushed from module ui (" + OVERRIDE.size() + " keys)");
+        android.content.Context context = SkipEngine.currentContext();
+        if (context != null) {
+            try {
+                context.getSharedPreferences(HOST_CACHE, android.content.Context.MODE_PRIVATE)
+                        .edit().putString("kv", kv).apply();
+            } catch (Throwable ignored) {
+            }
+        }
     }
 
     public String rawString(String key, String def) {

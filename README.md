@@ -260,9 +260,13 @@ PiliPlus 的「全屏」不是新窗口，而是同一个 Activity 里换了一�
   里可能残留的 `bottom|<宽>x<高>` 存档，校准模式下音量键也不会再移动它（音量键恢复成调音量）。
   设置页里这一档的「距底部距离」显示为 **0 dp** 并锁定，校准开关也一并锁定；切换进这一档时会自动关掉校准。
   要微调请切到「播放页 / 全屏」档位做校准。
-- **设置同步走 ContentProvider**：模块导出 `content://io.github.haperwu.bsbforpiliplus.config/kv`，
-  宿主进程每 5 秒（以及每次挂上 DecorView 时）读一次。`XSharedPreferences` 因为 SELinux
-  读不到模块私有目录，广播又只在模块 UI 活着的时候才有效，Provider 这两种问题都没有。
+- **设置同步**：模块 UI 改完设置后广播给宿主（`SETTINGS` → `SETTINGS_NATIVE`，即时生效）；
+  宿主启动/挂上 DecorView 时还会发 `SETTINGS_REQUEST` 请模块回一份最新配置。
+  宿主进程同时把最后一次收到的配置缓存在自己的私有存储（`bsbforpiliplus_host_cache`），
+  所以即使模块进程被系统回收、或被 ColorOS 拦住无法由广播拉起，重启 PiliPlus 后仍能恢复
+  用户配置（例如「始终置底」）。`XSharedPreferences` 因为 SELinux 读不到模块私有目录；
+  ContentProvider 在 Android 11+ 会被包可见性过滤（PiliPlus 未声明 `<queries>`），
+  两者都只作为兜底。
 
 ### 6.2 设置是怎么传给 hook 的
 
@@ -283,6 +287,15 @@ UI (put{} → Settings.push())
 
 效果是**改完立即生效**（不用重启 PiliPlus），也绕开了 SELinux。文件读取仍然保留作为兜底
 （某些设备/老系统上能读到）。
+
+补充（2.6.4）：
+
+- 宿主找不到模块 ContentProvider（包可见性 / Android 11+）时只记一条日志并停止重复查询。
+- 宿主把广播来的配置持久化到自身私有 prefs，重启后先恢复缓存，再向模块要最新值。
+- 模块被 force-stop 后，ColorOS 的 `OplusAppStartupManager` 会拦截来自宿主的
+  `SETTINGS_REQUEST` 广播；模块进程在后台或被 `am kill` 时广播可正常送达。
+- 所以清空应用数据 / 模块未启动过时，先在模块 UI 里改一次设置或打开一次模块即可；
+  之后 PiliPlus 重启会使用缓存。
 
 ## 7. 真机验证
 

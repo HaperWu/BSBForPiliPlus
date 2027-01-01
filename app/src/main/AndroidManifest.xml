@@ -62,6 +62,7 @@
                 <action android:name="io.github.haperwu.bsbforpiliplus.FOREGROUND" />
                 <action android:name="io.github.haperwu.bsbforpiliplus.SETTINGS" />
                 <action android:name="io.github.haperwu.bsbforpiliplus.CALIBRATE" />
+                <action android:name="io.github.haperwu.bsbforpiliplus.SETTINGS_REQUEST" />
             </intent-filter>
         </receiver>
 
